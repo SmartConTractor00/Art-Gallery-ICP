@@ -19,13 +19,22 @@ export function Container({ tone, framed, children }: ContainerProps) {
 
 interface ImageContainerProps {
   image?: EntryImage;
+  /** Spans the whole window instead of the page's column. */
+  fullWidth?: boolean;
   children: ReactNode;
 }
 
 /** A container with a desaturated image as its background. */
-export function ImageContainer({ image, children }: ImageContainerProps) {
+export function ImageContainer({
+  image,
+  fullWidth,
+  children,
+}: ImageContainerProps) {
+  const classes = [styles.container, styles.image];
+  if (fullWidth) classes.push(styles.fullWidth);
+
   return (
-    <section className={`${styles.container} ${styles.image}`}>
+    <section className={classes.join(" ")}>
       <div className={styles.backdrop}>
         <ImageFrame image={image} />
       </div>

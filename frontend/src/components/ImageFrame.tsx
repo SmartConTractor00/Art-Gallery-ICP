@@ -11,12 +11,23 @@ export function ImageFrame({ image }: { image?: EntryImage }) {
   }
 
   return (
-    <img
-      className={styles.image}
-      src={image.src}
-      alt={image.alt}
-      loading="lazy"
-      onError={() => setFailedSrc(image.src)}
-    />
+    <picture>
+      {image.avifSrcSet && (
+        <source
+          type="image/avif"
+          srcSet={image.avifSrcSet}
+          sizes={image.sizes}
+        />
+      )}
+      <img
+        className={styles.image}
+        src={image.src}
+        srcSet={image.srcSet}
+        sizes={image.sizes}
+        alt={image.alt}
+        loading="lazy"
+        onError={() => setFailedSrc(image.src)}
+      />
+    </picture>
   );
 }

@@ -44,3 +44,16 @@
   /* Keeps the white text readable on any picture. */
   background: linear-gradient(transparent, rgb(0 0 0 / 75%) 4rem);
 }
+
+.fullWidth {
+  grid-column: 1 / -1;
+  min-height: 70svh;
+}
+
+/* The text stays in line with the rest of the page. */
+.fullWidth .caption {
+  padding-inline: max(
+    var(--page-margin),
+    (100% - var(--page-width)) / 2 + var(--page-margin)
+  );
+}

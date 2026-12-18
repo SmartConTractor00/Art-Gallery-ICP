@@ -11,4 +11,16 @@ export interface Entry {
 export interface EntryImage {
   src: string;
   alt: string;
+  /** Other sizes of the image, in the format of the HTML attributes. */
+  srcSet?: string;
+  avifSrcSet?: string;
+  sizes?: string;
+}
+
+export interface Collection {
+  id: string;
+  title: string;
+  /** For example "2027-01-20". */
+  releaseDate: string;
+  cover?: EntryImage;
 }
