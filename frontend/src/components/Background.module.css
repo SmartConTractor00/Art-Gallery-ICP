@@ -36,7 +36,7 @@
   width: calc(100% + 2 * var(--overscan));
   height: calc(100% + 2 * var(--overscan));
   object-fit: cover;
-  object-position: 50% 40%;
+  object-position: center;
   filter: saturate(var(--saturation)) blur(var(--blur));
 }
 

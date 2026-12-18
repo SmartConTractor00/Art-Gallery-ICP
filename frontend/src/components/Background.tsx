@@ -17,8 +17,9 @@ export interface BackgroundLook {
   veil: number;
 }
 
-// The image is square and covers the window, so its longer side decides.
-const sizes = "max(100vw, 100vh)";
+// The image covers the window and is 5:4, so tall windows need it wider than
+// they are themselves.
+const sizes = "max(100vw, 125vh)";
 
 interface Layer {
   id: number;

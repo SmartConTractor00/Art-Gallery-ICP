@@ -70,7 +70,7 @@ export function Navbar() {
             className={styles.button}
             onClick={close}
           >
-            {label}
+            <span className={styles.label}>{label}</span>
           </NavLink>
         ))}
       </div>
