@@ -1,19 +1,19 @@
-import { matchPath, Route, Routes, useLocation } from "react-router";
+import { Route, Routes, useLocation } from "react-router";
 import { Background } from "./components/Background.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { Navbar } from "./components/Navbar.tsx";
 import { PageTransition } from "./components/PageTransition.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
-import { defaultBackground, sitePages } from "./pages.ts";
-
-function findPageIndex(pathname: string) {
-  return sitePages.findIndex(({ path }) => matchPath(path, pathname));
-}
+import { defaultBackground, findPageIndex, sitePages } from "./pages.ts";
 
 // Unknown pages count as coming after the last one.
 function getPosition(pathname: string) {
   const index = findPageIndex(pathname);
   return index === -1 ? sitePages.length : index;
+}
+
+function getPathAt(position: number) {
+  return sitePages[position]?.path;
 }
 
 function App() {
@@ -24,7 +24,7 @@ function App() {
     <>
       <Background look={currentPage?.background ?? defaultBackground} />
       <Navbar />
-      <PageTransition getPosition={getPosition}>
+      <PageTransition getPosition={getPosition} getPathAt={getPathAt}>
         {(location) => (
           <>
             <Routes location={location}>

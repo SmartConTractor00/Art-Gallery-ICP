@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { matchPath } from "react-router";
 import type { BackgroundLook } from "./components/Background.tsx";
 import { About } from "./pages/About.tsx";
 import { Collections } from "./pages/Collections.tsx";
@@ -53,6 +54,11 @@ export const sitePages: SitePage[] = [
     background: { saturation: 0.6, blur: 0, veil: 0.15 },
   },
 ];
+
+/** Position of a page in the navigation order, or -1 for unknown pages. */
+export function findPageIndex(pathname: string) {
+  return sitePages.findIndex(({ path }) => matchPath(path, pathname));
+}
 
 export const defaultBackground: BackgroundLook = {
   saturation: 0.15,

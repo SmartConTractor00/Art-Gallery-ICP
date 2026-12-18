@@ -9,6 +9,12 @@
   gap: var(--gap);
 }
 
+@media (orientation: landscape) and (max-height: 30rem) {
+  .page {
+    padding-top: 1.5rem;
+  }
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));

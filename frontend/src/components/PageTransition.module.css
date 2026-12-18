@@ -1,3 +1,13 @@
+.stage {
+  --drag: 0px;
+  --settle-motion: 250ms ease-out;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* Vertical scrolling and zooming stay with the browser. */
+  touch-action: pan-y pinch-zoom;
+}
+
 .layer {
   flex: 1;
   display: flex;
@@ -9,11 +19,16 @@
   animation: enter var(--page-motion);
 }
 
-.leaving {
+.leaving,
+.neighbour {
   position: fixed;
-  top: calc(var(--nav-height) - var(--scrolled, 0px));
+  top: var(--nav-height);
   left: 0;
-  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
+}
+
+.leaving {
+  top: calc(var(--nav-height) - var(--scrolled, 0px));
   animation: leave var(--page-motion) forwards;
 }
 
@@ -27,13 +42,38 @@
   --leave-to: 100%;
 }
 
+.swiped {
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+}
+
+.dragged {
+  transform: translateX(var(--drag));
+}
+
+.settling {
+  transition: transform var(--settle-motion);
+}
+
+.neighbour.left {
+  transform: translateX(calc(-100% + var(--drag)));
+}
+
+.neighbour.right {
+  transform: translateX(calc(100% + var(--drag)));
+}
+
+/* Both start from where a swipe left the pages. */
 @keyframes enter {
   from {
-    transform: translateX(var(--enter-from));
+    transform: translateX(calc(var(--enter-from) + var(--drag)));
   }
 }
 
 @keyframes leave {
+  from {
+    transform: translateX(var(--drag));
+  }
   to {
     transform: translateX(var(--leave-to));
   }
