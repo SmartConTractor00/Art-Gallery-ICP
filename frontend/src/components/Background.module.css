@@ -1,0 +1,29 @@
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.image {
+  /* Larger than the window, so blurred edges stay outside it. */
+  --overscan: 4rem;
+  position: absolute;
+  top: calc(-1 * var(--overscan));
+  left: calc(-1 * var(--overscan));
+  width: calc(100% + 2 * var(--overscan));
+  height: calc(100% + 2 * var(--overscan));
+  object-fit: cover;
+  object-position: 50% 40%;
+  filter: saturate(var(--saturation)) blur(var(--blur));
+  transition: filter var(--background-motion);
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--light-grey);
+  opacity: var(--veil);
+  transition: opacity var(--background-motion);
+}

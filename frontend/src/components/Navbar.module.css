@@ -33,7 +33,7 @@
 
 .button[aria-current="page"] {
   flex-grow: 1.6;
-  box-shadow: inset 0 0 0 6px var(--black);
+  box-shadow: inset 0 0 0 var(--nav-active-border) var(--black);
 }
 
 .button:focus-visible {
@@ -55,7 +55,7 @@
   }
 }
 
-/* Temporary small-screen layout, until the mobile menu replaces it. */
+/* Narrow windows: two rows of three buttons. */
 @media (max-width: 60rem) {
   .navbar {
     display: grid;

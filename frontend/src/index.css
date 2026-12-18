@@ -9,8 +9,10 @@
   --page-width: 72rem;
 
   --nav-height: 4.5rem;
-  --nav-border: 4px;
+  --nav-border: 2px;
+  --nav-active-border: 4px; /* added inside --nav-border */
   --nav-motion: 250ms ease;
+  --background-motion: 600ms ease;
 
   font-family: "IBM Plex Mono", monospace;
   line-height: 1.6;

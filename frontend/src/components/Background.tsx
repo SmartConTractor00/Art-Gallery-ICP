@@ -1,0 +1,50 @@
+import type { CSSProperties } from "react";
+import avif960 from "../assets/background/background-960.avif";
+import avif1600 from "../assets/background/background-1600.avif";
+import avif2560 from "../assets/background/background-2560.avif";
+import webp960 from "../assets/background/background-960.webp";
+import webp1600 from "../assets/background/background-1600.webp";
+import webp2560 from "../assets/background/background-2560.webp";
+import styles from "./Background.module.css";
+
+export interface BackgroundLook {
+  /** 0 is grey, 1 is the original colours. */
+  saturation: number;
+  /** Blur radius in pixels. */
+  blur: number;
+  /** Strength of the light grey layer that keeps text readable, 0 to 1. */
+  veil: number;
+}
+
+// The image is square and covers the window, so its longer side decides.
+const sizes = "max(100vw, 100vh)";
+
+/** The one background image behind every page. Only its look changes. */
+export function Background({ look }: { look: BackgroundLook }) {
+  const style = {
+    "--saturation": look.saturation,
+    "--blur": `${look.blur}px`,
+    "--veil": look.veil,
+  } as CSSProperties;
+
+  return (
+    <div className={styles.background} style={style} aria-hidden="true">
+      <picture>
+        <source
+          type="image/avif"
+          srcSet={`${avif960} 960w, ${avif1600} 1600w, ${avif2560} 2560w`}
+          sizes={sizes}
+        />
+        <img
+          className={styles.image}
+          src={webp1600}
+          srcSet={`${webp960} 960w, ${webp1600} 1600w, ${webp2560} 2560w`}
+          sizes={sizes}
+          alt=""
+          fetchPriority="high"
+        />
+      </picture>
+      <div className={styles.veil} />
+    </div>
+  );
+}
