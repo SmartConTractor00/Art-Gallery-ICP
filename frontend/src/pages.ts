@@ -55,9 +55,14 @@ export const sitePages: SitePage[] = [
   },
 ];
 
-/** Position of a page in the navigation order, or -1 for unknown pages. */
+/**
+ * Position of a main page in the navigation order, or -1 for unknown pages.
+ * Pages below a main page, such as a collection, count as that page.
+ */
 export function findPageIndex(pathname: string) {
-  return sitePages.findIndex(({ path }) => matchPath(path, pathname));
+  return sitePages.findIndex(({ path }) =>
+    matchPath({ path, end: path === "/" }, pathname)
+  );
 }
 
 export const defaultBackground: BackgroundLook = {

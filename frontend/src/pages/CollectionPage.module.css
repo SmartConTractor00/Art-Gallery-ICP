@@ -1,0 +1,34 @@
+.page {
+  --artwork-gap: 2rem;
+  flex: 1;
+  padding: 2rem var(--page-margin) 4rem;
+  background: var(--white);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.artworks {
+  display: grid;
+  gap: var(--artwork-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Two columns. The second one starts half an artwork lower. */
+@media (min-width: 48rem) {
+  .artworks {
+    grid-template-columns: repeat(2, 1fr);
+    /* Room for the lower column: half of a square artwork. */
+    padding-bottom: calc((100% - var(--artwork-gap)) / 4);
+  }
+
+  .artworks > li:nth-child(even) {
+    translate: 0 50%;
+  }
+}

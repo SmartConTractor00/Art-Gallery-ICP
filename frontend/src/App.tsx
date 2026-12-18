@@ -3,13 +3,15 @@ import { Background } from "./components/Background.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { Navbar } from "./components/Navbar.tsx";
 import { PageTransition } from "./components/PageTransition.tsx";
+import { CollectionPage } from "./pages/CollectionPage.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { defaultBackground, findPageIndex, sitePages } from "./pages.ts";
 
-// Unknown pages count as coming after the last one.
+// Pages below a main page come right after it, unknown pages after the last.
 function getPosition(pathname: string) {
   const index = findPageIndex(pathname);
-  return index === -1 ? sitePages.length : index;
+  if (index === -1) return sitePages.length;
+  return pathname === sitePages[index].path ? index : index + 0.5;
 }
 
 function getPathAt(position: number) {
@@ -31,6 +33,7 @@ function App() {
               {sitePages.map(({ path, component: Page }) => (
                 <Route key={path} path={path} element={<Page />} />
               ))}
+              <Route path="/collections/:id" element={<CollectionPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <Footer />

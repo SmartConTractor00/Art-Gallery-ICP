@@ -22,5 +22,7 @@ export interface Collection {
   title: string;
   /** For example "2027-01-20". */
   releaseDate: string;
+  /** How many pieces of the manifest the page shows. */
+  shownPieces: number;
   cover?: EntryImage;
 }

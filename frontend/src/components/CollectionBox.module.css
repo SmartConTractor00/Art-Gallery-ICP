@@ -1,0 +1,66 @@
+.box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 35svh;
+  min-height: 14rem;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--white);
+}
+
+.cover {
+  position: absolute;
+  /* Larger than the box, so blurred edges stay outside it. */
+  inset: -0.75rem;
+  z-index: -1;
+}
+
+/* Devices without hover always show the sharp image. */
+@media (hover: hover) {
+  .cover {
+    filter: blur(3px);
+    transition: filter 250ms ease-out;
+  }
+
+  .box:hover .cover,
+  .box:focus-within .cover {
+    filter: blur(0);
+  }
+}
+
+.caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 4rem 1.5rem 1.25rem;
+  /* Keeps the white text readable on any picture. */
+  background: linear-gradient(transparent, rgb(0 0 0 / 75%) 4rem);
+}
+
+.caption svg {
+  flex: none;
+  margin-bottom: 0.3rem;
+}
+
+.link {
+  text-decoration: none;
+}
+
+/* Makes the whole box clickable. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px dashed var(--white);
+  outline-offset: -10px;
+}

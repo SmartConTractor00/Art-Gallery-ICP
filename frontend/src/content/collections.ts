@@ -12,13 +12,19 @@ export const collections: Collection[] = [
     id: "beginnings",
     title: "Beginnings",
     releaseDate: "2027-01-20",
+    // For development. The whole collection follows at the release.
+    shownPieces: 10,
     // Test image, until there are photographs of sketches or prints.
     cover: {
       src: webp1600,
       srcSet: `${webp960} 960w, ${webp1600} 1600w, ${webp2560} 2560w`,
       avifSrcSet: `${avif960} 960w, ${avif1600} 1600w, ${avif2560} 2560w`,
-      sizes: "max(100vw, 70vh)",
+      sizes: "max(80vw, 35vh)",
       alt: "Line drawing of a face behind a row of green and yellow blocks",
     },
   },
 ];
+
+export function findCollection(id: string | undefined) {
+  return collections.find((collection) => collection.id === id);
+}

@@ -1,23 +1,24 @@
-.page {
+.page,
+.wide {
   flex: 1;
-  padding: 3rem 0;
-  /* A centred column with a margin on each side. Elements that need the whole
-     window can span all three columns. */
-  display: grid;
-  grid-template-columns:
-    minmax(var(--page-margin), 1fr)
-    minmax(0, calc(var(--page-width) - 2 * var(--page-margin)))
-    minmax(var(--page-margin), 1fr);
-  align-content: start;
-  row-gap: var(--gap);
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 3rem var(--page-margin);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
 }
 
-:where(.page > *) {
-  grid-column: 2;
+/* Follows the width of the window. */
+.wide {
+  max-width: none;
+  padding-inline: 10%;
 }
 
 @media (orientation: landscape) and (max-height: 30rem) {
-  .page {
+  .page,
+  .wide {
     padding-top: 1.5rem;
   }
 }

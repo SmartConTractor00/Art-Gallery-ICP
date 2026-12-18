@@ -3,12 +3,14 @@ import styles from "./PageLayout.module.css";
 
 interface PageLayoutProps {
   title: string;
+  /** Uses 80% of the window instead of the normal column. */
+  wide?: boolean;
   children: ReactNode;
 }
 
-export function PageLayout({ title, children }: PageLayoutProps) {
+export function PageLayout({ title, wide, children }: PageLayoutProps) {
   return (
-    <main className={styles.page}>
+    <main className={wide ? styles.wide : styles.page}>
       <title>{`${title} | gundars.xyz`}</title>
       {children}
     </main>
