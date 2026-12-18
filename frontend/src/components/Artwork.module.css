@@ -3,6 +3,7 @@
   place-items: center;
   aspect-ratio: 1;
   background: color-mix(in srgb, var(--light-grey) 35%, var(--white));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
 }
 
 .image,

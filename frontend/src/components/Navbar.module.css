@@ -6,7 +6,8 @@
   z-index: 10;
   height: var(--nav-height);
   background: var(--white);
-  border: var(--nav-border) solid var(--black);
+  border: solid var(--black);
+  border-width: var(--nav-border) 0;
   /* Hides what slides in and out. The phone menu is fixed, so it still shows. */
   overflow: hidden;
   transition: height var(--nav-motion);
@@ -23,6 +24,9 @@
 .links {
   display: flex;
   height: 100%;
+  /* Puts the active button's outer edge off screen, so the bar has no line at
+     the sides of the window. */
+  margin-inline: calc(-1 * var(--nav-active-border));
 }
 
 /* Inside a collection, the buttons leave upwards and Back follows them. */
@@ -145,6 +149,7 @@
   .navbar,
   .navbar:hover {
     height: var(--nav-height);
+    border-width: var(--nav-border);
   }
 
   .bar {
@@ -203,6 +208,7 @@
   .links {
     position: fixed;
     inset: var(--nav-height) 0 0;
+    margin-inline: 0;
     display: flex;
     flex-direction: column;
     height: auto;
