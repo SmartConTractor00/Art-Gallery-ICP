@@ -36,7 +36,7 @@
     box-shadow var(--nav-motion);
 }
 
-/* The hover colour: a pale, candy-like skin with a soft light from above. */
+/* The hover colour: white candy-like skin with a pale tint at the bottom. */
 .button::before {
   content: "";
   position: absolute;
@@ -44,13 +44,8 @@
   z-index: -1;
   background:
     url("../assets/candy-skin.svg"),
-    radial-gradient(
-      ellipse 70% 80% at 35% 0%,
-      rgb(255 255 255 / 75%),
-      transparent
-    ),
-    linear-gradient(var(--candy-light), var(--candy));
-  background-blend-mode: soft-light, normal, normal;
+    linear-gradient(170deg, var(--white) 45%, var(--candy));
+  background-blend-mode: soft-light, normal;
   opacity: 0;
   transition: opacity var(--nav-motion);
 }
@@ -61,33 +56,27 @@
 }
 
 .button:nth-child(1) {
-  --candy-light: #ffd9d6;
-  --candy: #ffb3b5;
+  --candy: #ffd3d3;
 }
 
 .button:nth-child(2) {
-  --candy-light: #ffe4cc;
-  --candy: #ffc79c;
+  --candy: #ffdfc6;
 }
 
 .button:nth-child(3) {
-  --candy-light: #fff5c9;
-  --candy: #ffe58f;
+  --candy: #fff0bd;
 }
 
 .button:nth-child(4) {
-  --candy-light: #e0f6d3;
-  --candy: #bce8a6;
+  --candy: #d6f0c9;
 }
 
 .button:nth-child(5) {
-  --candy-light: #e8dcff;
-  --candy: #cdb5fb;
+  --candy: #e0d3fb;
 }
 
 .button:nth-child(6) {
-  --candy-light: #ffdcec;
-  --candy: #ffb2d3;
+  --candy: #ffd3e5;
 }
 
 .button + .button {

@@ -5,7 +5,7 @@ import styles from "./Container.module.css";
 
 interface ContainerProps {
   tone: "light" | "dark";
-  /** Sharp corners and a black border, like the navbar. */
+  /** A black border, like the navbar. */
   framed?: boolean;
   children: ReactNode;
 }
