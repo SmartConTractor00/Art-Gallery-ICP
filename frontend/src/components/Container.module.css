@@ -16,6 +16,11 @@
   color: var(--white);
 }
 
+.framed {
+  border: var(--nav-border) solid var(--black);
+  border-radius: 0;
+}
+
 .image {
   position: relative;
   isolation: isolate;

@@ -11,7 +11,7 @@
   --nav-height: 4.5rem;
   --nav-border: 2px;
   --nav-active-border: 3px; /* added inside --nav-border */
-  --nav-motion: 250ms ease;
+  --nav-motion: 140ms ease-out;
   --menu-motion: 350ms cubic-bezier(0.65, 0, 0.35, 1);
   --background-motion: 600ms ease;
   --page-motion: 500ms cubic-bezier(0.65, 0, 0.35, 1);

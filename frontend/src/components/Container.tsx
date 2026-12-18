@@ -5,15 +5,16 @@ import styles from "./Container.module.css";
 
 interface ContainerProps {
   tone: "light" | "dark";
+  /** Sharp corners and a black border, like the navbar. */
+  framed?: boolean;
   children: ReactNode;
 }
 
-export function Container({ tone, children }: ContainerProps) {
-  return (
-    <section className={`${styles.container} ${styles[tone]}`}>
-      {children}
-    </section>
-  );
+export function Container({ tone, framed, children }: ContainerProps) {
+  const classes = [styles.container, styles[tone]];
+  if (framed) classes.push(styles.framed);
+
+  return <section className={classes.join(" ")}>{children}</section>;
 }
 
 interface ImageContainerProps {
