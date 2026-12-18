@@ -23,3 +23,6 @@
 
 # Private: full-size original artwork
 /confusion19print.png
+
+# Private until launch: IPFS references of unreleased artworks
+/frontend/public/data/**/manifest.json

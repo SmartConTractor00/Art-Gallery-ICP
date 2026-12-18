@@ -8,10 +8,18 @@
   --gap: 1.5rem;
   --page-width: 72rem;
 
+  --nav-height: 4.5rem;
+  --nav-border: 4px;
+  --nav-motion: 250ms ease;
+
   font-family: "IBM Plex Mono", monospace;
   line-height: 1.6;
   color: var(--black);
   background: var(--light-grey);
+}
+
+html {
+  scroll-padding-top: var(--nav-height);
 }
 
 *,
@@ -27,6 +35,7 @@ body {
 
 #root {
   min-height: 100vh;
+  padding-top: var(--nav-height);
   display: flex;
   flex-direction: column;
 }
@@ -58,4 +67,19 @@ a {
 :focus-visible {
   outline: 3px solid var(--black);
   outline-offset: 3px;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --nav-height: 6.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

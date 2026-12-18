@@ -1,17 +1,73 @@
+/* The bar is fixed and pages reserve only its resting height, so it can grow
+   over the content on hover without moving anything below it. */
 .navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
   display: flex;
-  flex-wrap: wrap;
+  height: var(--nav-height);
   background: var(--white);
-  border: 4px solid var(--black);
+  border: var(--nav-border) solid var(--black);
+  transition: height var(--nav-motion);
 }
 
 .button {
   flex: 1 1 0;
-  padding: 0.75rem;
-  text-align: center;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
   text-decoration: none;
+  background: var(--white);
+  /* Drawn inside the button, so a thicker border never moves the label. */
+  box-shadow: inset 0 0 0 0 var(--black);
+  transition:
+    flex-grow var(--nav-motion),
+    background-color var(--nav-motion),
+    box-shadow var(--nav-motion);
+}
+
+.button + .button {
+  border-left: var(--nav-border) solid var(--black);
 }
 
 .button[aria-current="page"] {
-  font-weight: 600;
+  flex-grow: 1.6;
+  box-shadow: inset 0 0 0 6px var(--black);
+}
+
+.button:focus-visible {
+  outline: 3px dashed var(--black);
+  outline-offset: -14px;
+}
+
+@media (hover: hover) {
+  .navbar:hover {
+    height: calc(var(--nav-height) + 1.25rem);
+  }
+
+  .button:hover {
+    background: var(--light-grey);
+  }
+
+  .button:not([aria-current="page"]):hover {
+    flex-grow: 1.3;
+  }
+}
+
+/* Temporary small-screen layout, until the mobile menu replaces it. */
+@media (max-width: 60rem) {
+  .navbar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 0.8rem;
+  }
+
+  .button:nth-child(3n + 1) {
+    border-left: 0;
+  }
+
+  .button:nth-child(n + 4) {
+    border-top: var(--nav-border) solid var(--black);
+  }
 }
