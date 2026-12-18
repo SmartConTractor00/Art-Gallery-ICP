@@ -1,69 +1,49 @@
-import { defineConfig } from "vite";
+import { defineConfig, type ServerOptions } from "vite";
 import react from "@vitejs/plugin-react";
 import { icpBindgen } from "@icp-sdk/bindgen/plugins/vite";
 import { execSync } from "child_process";
 
+const ENVIRONMENT = process.env.ICP_ENVIRONMENT || "local";
+const CANISTER_NAME = "backend";
 
-export default defineConfig(({ command }) => {
-  const plugins = [
+function icp(args: string): string {
+  return execSync(`icp ${args} -e ${ENVIRONMENT}`, {
+    encoding: "utf-8",
+    stdio: "pipe",
+  }).trim();
+}
+
+// Gives the dev server the same `ic_env` cookie that the frontend canister
+// sets. The website also has to run without a local network, so a missing
+// network or backend is only a warning.
+function getBackendServerConfig(): ServerOptions {
+  try {
+    const network = JSON.parse(icp("network status --json"));
+    const canisterId = icp(`canister status ${CANISTER_NAME} --id-only`);
+    const env = `PUBLIC_CANISTER_ID:${CANISTER_NAME}=${canisterId}&ic_root_key=${network.root_key}`;
+    return {
+      headers: {
+        "Set-Cookie": `ic_env=${encodeURIComponent(env)}; SameSite=Lax;`,
+      },
+      proxy: {
+        "/api": { target: network.api_url, changeOrigin: true },
+      },
+    };
+  } catch {
+    console.warn(
+      `Backend not found in "${ENVIRONMENT}": running the frontend without it.`
+    );
+    return {};
+  }
+}
+
+export default defineConfig(({ command }) => ({
+  plugins: [
     react(),
     icpBindgen({
       didFile: "../backend/backend.did",
       outDir: "./src/backend/api",
     }),
-  ];
-
-  // If we're only building this is enough
-  if (command !== "serve") {
-    return { plugins };
-  }
-
-  // If we're running the local local npm server, we're going
-  // to lookup the local network's root key and the relevant
-  // canister ids
-  const environment = process.env.ICP_ENVIRONMENT || "local";
-  const CANISTER_NAME = "backend";
-
-  const networkStatus = JSON.parse(
-    execSync(`icp network status -e ${environment} --json`, { encoding: "utf-8" })
-  );
-  const rootKey: string = networkStatus.root_key;
-  const proxyTarget: string = networkStatus.api_url;
-
-  // Backend must be deployed before starting dev server
-  let canisterId: string;
-  try {
-    canisterId = execSync(`icp canister status ${CANISTER_NAME} -e ${environment} -i`, {
-      encoding: "utf-8",
-    }).trim();
-  } catch {
-    console.error(`
-     Backend canister "${CANISTER_NAME}" not found in environment "${environment}"
-
-     Before running the dev server, deploy the backend canister:
-
-       icp deploy ${CANISTER_NAME} -e ${environment}
-    `);
-    process.exit(1);
-  }
-
-  const server = {
-    headers: {
-      "Set-Cookie": `ic_env=${encodeURIComponent(
-        `PUBLIC_CANISTER_ID:${CANISTER_NAME}=${canisterId}&ic_root_key=${rootKey}`
-      )}; SameSite=Lax;`,
-    },
-    proxy: {
-      "/api": {
-        target: proxyTarget,
-        changeOrigin: true,
-      },
-    },
-  };
-
-  return {
-    plugins,
-    server
-  };
-
-});
+  ],
+  ...(command === "serve" ? { server: getBackendServerConfig() } : {}),
+}));
