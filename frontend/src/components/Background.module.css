@@ -1,6 +1,10 @@
 .background {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  /* The window's height without the phone browser's address bar. It stays the
+     same when that bar hides during scrolling, so the image keeps its size. */
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;

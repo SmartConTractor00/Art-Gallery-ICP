@@ -182,44 +182,60 @@ function createLocation(pathname: string): Location {
   return { pathname, search: "", hash: "", state: null, key: pathname };
 }
 
+const SCROLL_STORAGE = "scroll-positions";
+
+function loadScrollPositions() {
+  try {
+    const saved = sessionStorage.getItem(SCROLL_STORAGE);
+    return new Map<string, number>(saved ? JSON.parse(saved) : []);
+  } catch {
+    return new Map<string, number>();
+  }
+}
+
+function storeScrollPositions(positions: Map<string, number>) {
+  try {
+    sessionStorage.setItem(SCROLL_STORAGE, JSON.stringify([...positions]));
+  } catch {
+    // Without storage, reloading starts at the top.
+  }
+}
+
 /**
- * New pages start at the top; back and forward return to the old position.
- * The browser's own restoration would move the page while it still slides.
+ * New pages start at the top; back, forward and reload return to the old
+ * position. The browser's own restoration runs before the page exists, or
+ * moves it while it still slides.
  */
 function useScrollPosition(onNavigate: (previousScroll: number) => void) {
-  const { key } = useLocation();
+  const location = useLocation();
+  const entry = `${location.key} ${location.pathname}`;
   const navigationType = useNavigationType();
-  const positions = useRef(new Map<string, number>());
-  const activeKey = useRef(key);
-
-  useEffect(() => {
-    const saved = positions.current;
-    const save = () => saved.set(activeKey.current, window.scrollY);
-    const takeOver = () => {
-      history.scrollRestoration = "manual";
-    };
-    // Reloading the page still uses the browser's restoration.
-    const handBack = () => {
-      history.scrollRestoration = "auto";
-    };
-
-    takeOver();
-    window.addEventListener("scroll", save, { passive: true });
-    window.addEventListener("pageshow", takeOver);
-    window.addEventListener("pagehide", handBack);
-    return () => {
-      handBack();
-      window.removeEventListener("scroll", save);
-      window.removeEventListener("pageshow", takeOver);
-      window.removeEventListener("pagehide", handBack);
-    };
-  }, []);
+  const [positions] = useState(loadScrollPositions);
+  const activeEntry = useRef<string>(null);
 
   useLayoutEffect(() => {
-    if (activeKey.current === key) return;
-    onNavigate(positions.current.get(activeKey.current) ?? 0);
-    activeKey.current = key;
+    if (activeEntry.current === entry) return;
+    if (activeEntry.current !== null) {
+      onNavigate(positions.get(activeEntry.current) ?? 0);
+    }
+    activeEntry.current = entry;
+    // The first page after loading also counts as "POP".
     const isReturning = navigationType === "POP";
-    window.scrollTo(0, isReturning ? (positions.current.get(key) ?? 0) : 0);
+    window.scrollTo(0, isReturning ? (positions.get(entry) ?? 0) : 0);
   });
+
+  useEffect(() => {
+    const save = () => {
+      if (activeEntry.current) positions.set(activeEntry.current, window.scrollY);
+    };
+    const store = () => storeScrollPositions(positions);
+
+    history.scrollRestoration = "manual";
+    window.addEventListener("scroll", save, { passive: true });
+    window.addEventListener("pagehide", store);
+    return () => {
+      window.removeEventListener("scroll", save);
+      window.removeEventListener("pagehide", store);
+    };
+  }, [positions]);
 }
