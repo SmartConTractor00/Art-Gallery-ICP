@@ -27,7 +27,7 @@ export const sitePages: SitePage[] = [
     path: "/collections",
     label: "Collections",
     component: Collections,
-    background: { saturation: 0.15, blur: 32, veil: 0.3 },
+    background: { saturation: 0.15, blur: 32, veil: 0.5, veilColor: "white" },
   },
   {
     path: "/experimental",

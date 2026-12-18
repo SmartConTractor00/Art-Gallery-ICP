@@ -13,8 +13,10 @@ export interface BackgroundLook {
   saturation: number;
   /** Blur radius in pixels. */
   blur: number;
-  /** Strength of the light grey layer that keeps text readable, 0 to 1. */
+  /** Strength of the plain layer that keeps text readable, 0 to 1. */
   veil: number;
+  /** Colour of that layer. Light grey unless set; white brightens the photo. */
+  veilColor?: "white";
 }
 
 // The image covers the window and is 5:4, so tall windows need it wider than
@@ -67,6 +69,7 @@ function BackgroundLayer({ look, fadesIn, onVisible }: BackgroundLayerProps) {
     "--saturation": look.saturation,
     "--blur": `${look.blur}px`,
     "--veil": look.veil,
+    "--veil-color": look.veilColor && `var(--${look.veilColor})`,
   } as CSSProperties;
 
   return (
