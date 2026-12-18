@@ -6,6 +6,23 @@
   pointer-events: none;
 }
 
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.fadeIn {
+  animation: fade-in var(--background-motion);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .image {
   /* Larger than the window, so blurred edges stay outside it. */
   --overscan: 4rem;
@@ -17,7 +34,6 @@
   object-fit: cover;
   object-position: 50% 40%;
   filter: saturate(var(--saturation)) blur(var(--blur));
-  transition: filter var(--background-motion);
 }
 
 .veil {
@@ -25,5 +41,4 @@
   inset: 0;
   background: var(--light-grey);
   opacity: var(--veil);
-  transition: opacity var(--background-motion);
 }

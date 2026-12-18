@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { CSSProperties } from "react";
 import avif960 from "../assets/background/background-960.avif";
 import avif1600 from "../assets/background/background-1600.avif";
@@ -19,8 +20,48 @@ export interface BackgroundLook {
 // The image is square and covers the window, so its longer side decides.
 const sizes = "max(100vw, 100vh)";
 
-/** The one background image behind every page. Only its look changes. */
+interface Layer {
+  id: number;
+  look: BackgroundLook;
+}
+
+/**
+ * The one background image behind every page. A new look fades in over the old
+ * one. Animating the blur itself would be too slow on weaker devices.
+ */
 export function Background({ look }: { look: BackgroundLook }) {
+  const [layers, setLayers] = useState<Layer[]>([{ id: 0, look }]);
+
+  const newest = layers[layers.length - 1];
+  if (look !== newest.look) {
+    setLayers([...layers, { id: newest.id + 1, look }]);
+  }
+
+  function removeLayersBelow(id: number) {
+    setLayers((latest) => latest.filter((layer) => layer.id >= id));
+  }
+
+  return (
+    <div className={styles.background} aria-hidden="true">
+      {layers.map((layer) => (
+        <BackgroundLayer
+          key={layer.id}
+          look={layer.look}
+          fadesIn={layer.id > 0}
+          onVisible={() => removeLayersBelow(layer.id)}
+        />
+      ))}
+    </div>
+  );
+}
+
+interface BackgroundLayerProps {
+  look: BackgroundLook;
+  fadesIn: boolean;
+  onVisible: () => void;
+}
+
+function BackgroundLayer({ look, fadesIn, onVisible }: BackgroundLayerProps) {
   const style = {
     "--saturation": look.saturation,
     "--blur": `${look.blur}px`,
@@ -28,7 +69,11 @@ export function Background({ look }: { look: BackgroundLook }) {
   } as CSSProperties;
 
   return (
-    <div className={styles.background} style={style} aria-hidden="true">
+    <div
+      className={fadesIn ? `${styles.layer} ${styles.fadeIn}` : styles.layer}
+      style={style}
+      onAnimationEnd={onVisible}
+    >
       <picture>
         <source
           type="image/avif"
@@ -41,6 +86,7 @@ export function Background({ look }: { look: BackgroundLook }) {
           srcSet={`${webp960} 960w, ${webp1600} 1600w, ${webp2560} 2560w`}
           sizes={sizes}
           alt=""
+          decoding="sync"
           fetchPriority="high"
         />
       </picture>

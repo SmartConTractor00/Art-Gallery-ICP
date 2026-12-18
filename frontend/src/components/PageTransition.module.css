@@ -1,0 +1,40 @@
+.layer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.entering {
+  animation: enter var(--page-motion);
+}
+
+.leaving {
+  position: fixed;
+  top: calc(var(--nav-height) - var(--scrolled, 0px));
+  left: 0;
+  min-height: calc(100vh - var(--nav-height));
+  animation: leave var(--page-motion) forwards;
+}
+
+.forward {
+  --enter-from: 100%;
+  --leave-to: -100%;
+}
+
+.backward {
+  --enter-from: -100%;
+  --leave-to: 100%;
+}
+
+@keyframes enter {
+  from {
+    transform: translateX(var(--enter-from));
+  }
+}
+
+@keyframes leave {
+  to {
+    transform: translateX(var(--leave-to));
+  }
+}

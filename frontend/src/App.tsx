@@ -1,47 +1,42 @@
-import { useEffect } from "react";
-import {
-  matchPath,
-  Route,
-  Routes,
-  useLocation,
-  useNavigationType,
-} from "react-router";
+import { matchPath, Route, Routes, useLocation } from "react-router";
 import { Background } from "./components/Background.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { Navbar } from "./components/Navbar.tsx";
+import { PageTransition } from "./components/PageTransition.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { defaultBackground, sitePages } from "./pages.ts";
 
-// New pages start at the top. Back and forward keep the browser's position.
-function useScrollToTop() {
-  const { pathname } = useLocation();
-  const navigationType = useNavigationType();
-
-  useEffect(() => {
-    if (navigationType !== "POP") window.scrollTo(0, 0);
-  }, [pathname, navigationType]);
+function findPageIndex(pathname: string) {
+  return sitePages.findIndex(({ path }) => matchPath(path, pathname));
 }
 
-function useMatchingPage() {
-  const { pathname } = useLocation();
-  return sitePages.find(({ path }) => matchPath(path, pathname));
+// Unknown pages count as coming after the last one.
+function getPosition(pathname: string) {
+  const index = findPageIndex(pathname);
+  return index === -1 ? sitePages.length : index;
 }
 
 function App() {
-  useScrollToTop();
-  const currentPage = useMatchingPage();
+  const { pathname } = useLocation();
+  const currentPage = sitePages[findPageIndex(pathname)];
 
   return (
     <>
       <Background look={currentPage?.background ?? defaultBackground} />
       <Navbar />
-      <Routes>
-        {sitePages.map(({ path, component: Page }) => (
-          <Route key={path} path={path} element={<Page />} />
-        ))}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Footer />
+      <PageTransition getPosition={getPosition}>
+        {(location) => (
+          <>
+            <Routes location={location}>
+              {sitePages.map(({ path, component: Page }) => (
+                <Route key={path} path={path} element={<Page />} />
+              ))}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <Footer />
+          </>
+        )}
+      </PageTransition>
     </>
   );
 }
