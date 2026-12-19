@@ -1,0 +1,24 @@
+/* Four corners that appear at once on hover: a border of which the mask keeps
+   only the ends. The element needs a position and sets --corners-inset. It can
+   also set --corner-size. */
+.corners::after {
+  --corner: var(--corner-size, 11px);
+  --rest: calc(100% - var(--corner));
+  content: "";
+  position: absolute;
+  inset: var(--corners-inset);
+  border: var(--nav-border) solid currentColor;
+  mask: conic-gradient(
+      at var(--corner) var(--corner),
+      transparent 75%,
+      var(--black) 0
+    )
+    0 0 / var(--rest) var(--rest);
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .corners:hover::after {
+    visibility: visible;
+  }
+}

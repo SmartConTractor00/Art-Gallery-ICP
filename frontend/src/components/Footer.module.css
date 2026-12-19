@@ -26,7 +26,7 @@
 .pages,
 .contacts {
   display: grid;
-  gap: 0.35rem 1.5rem;
+  gap: 0.5rem 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -39,24 +39,20 @@
   column-gap: 3rem;
 }
 
-.footer a {
-  text-decoration: none;
-}
-
-.footer a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.footer a:focus-visible {
-  outline-color: var(--white);
-}
-
-.contacts a {
+.link {
+  composes: corners from "./corners.module.css";
+  --corner-size: 7px;
+  --corners-inset: -2px -0.6rem;
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+.link:focus-visible {
+  outline-color: var(--white);
 }
 
 .contacts svg {

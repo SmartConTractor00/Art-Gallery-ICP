@@ -6,13 +6,18 @@ import styles from "./Footer.module.css";
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <p className={styles.section}>gundars.xyz</p>
+      <div className={styles.section}>
+        <p>gundars.xyz</p>
+        <p>© 2027 Gundars</p>
+      </div>
       <nav className={styles.section} aria-label="Explore">
         <h2 className={styles.heading}>Explore</h2>
         <ul className={styles.pages}>
           {sitePages.map(({ path, label }) => (
             <li key={path}>
-              <Link to={path}>{label}</Link>
+              <Link to={path} className={styles.link}>
+                {label}
+              </Link>
             </li>
           ))}
         </ul>
@@ -22,6 +27,7 @@ export function Footer() {
         <ul className={styles.contacts}>
           <li>
             <a
+              className={styles.link}
               href="mailto:gundars.xyz@proton.me"
               aria-label="Email: gundars.xyz@proton.me"
             >
@@ -31,6 +37,7 @@ export function Footer() {
           </li>
           <li>
             <a
+              className={styles.link}
               href="https://www.instagram.com/gundarspl/"
               target="_blank"
               rel="noreferrer"
