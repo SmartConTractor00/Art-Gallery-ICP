@@ -93,7 +93,7 @@ export function Navbar() {
             className={styles.button}
             onClick={close}
           >
-            <span className={styles.label}>{label}</span>
+            {label}
           </NavLink>
         ))}
       </div>
@@ -104,7 +104,7 @@ export function Navbar() {
         onClick={handleBack}
       >
         <Arrow direction="left" />
-        <span className={styles.label}>Back</span>
+        Back
       </Link>
     </nav>
   );

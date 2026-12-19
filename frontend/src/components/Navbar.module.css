@@ -1,5 +1,3 @@
-/* The bar is fixed and pages reserve only its resting height, so it can grow
-   over the content on hover without moving anything below it. */
 .navbar {
   position: fixed;
   inset: 0 0 auto;
@@ -10,7 +8,6 @@
   border-width: var(--nav-border) 0;
   /* Hides what slides in and out. The phone menu is fixed, so it still shows. */
   overflow: hidden;
-  transition: height var(--nav-motion);
 }
 
 .links,
@@ -42,7 +39,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0 2rem 0 1.5rem;
+  padding: 0 1.5rem;
   text-decoration: none;
   background: var(--white);
   border-right: var(--nav-border) solid var(--black);
@@ -60,6 +57,7 @@
 }
 
 .button {
+  position: relative;
   flex: 1 1 0;
   min-width: 0;
   display: grid;
@@ -74,19 +72,27 @@
     box-shadow var(--nav-motion);
 }
 
-/* The hover underline grows from the middle to both sides. */
-.label {
-  position: relative;
-}
-
-.label::after {
+/* Four corners that appear at once on hover: a border of which the mask keeps
+   only the ends. */
+.button::after,
+.back::after {
+  --corner: 11px;
+  --rest: calc(100% - var(--corner));
   content: "";
   position: absolute;
-  inset: calc(100% + 2px) 0 auto;
-  height: var(--nav-border);
-  background: var(--black);
-  transform: scaleX(0);
-  transition: transform var(--underline-motion);
+  inset: 18% 12%;
+  border: var(--nav-border) solid var(--black);
+  mask: conic-gradient(
+      at var(--corner) var(--corner),
+      transparent 75%,
+      var(--black) 0
+    )
+    0 0 / var(--rest) var(--rest);
+  visibility: hidden;
+}
+
+.back::after {
+  inset: 18% 0.75rem;
 }
 
 .button + .button {
@@ -105,17 +111,9 @@
 }
 
 @media (hover: hover) {
-  .navbar:hover {
-    height: calc(var(--nav-height) + 1.25rem);
-  }
-
-  .button:hover .label::after,
-  .back:hover .label::after {
-    transform: none;
-  }
-
-  .button:not([aria-current="page"]):hover {
-    flex-grow: 1.3;
+  .button:hover::after,
+  .back:hover::after {
+    visibility: visible;
   }
 }
 
@@ -146,9 +144,7 @@
 
 /* Phones held upright: a bar with a button, and the links as a sliding menu. */
 @media (max-width: 40rem) and (orientation: portrait) and (pointer: coarse) {
-  .navbar,
-  .navbar:hover {
-    height: var(--nav-height);
+  .navbar {
     border-width: var(--nav-border);
   }
 
