@@ -18,7 +18,7 @@ export const collections: Collection[] = [
       src: webp1600,
       srcSet: `${webp960} 960w, ${webp1600} 1600w, ${webp2560} 2560w`,
       avifSrcSet: `${avif960} 960w, ${avif1600} 1600w, ${avif2560} 2560w`,
-      sizes: "max(80vw, 63vh)",
+      sizes: "max(80vw, 83vh)",
       alt: "Sketchbooks and colourful prints with drawn faces, spread on a wooden table",
     },
   },

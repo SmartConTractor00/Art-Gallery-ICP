@@ -3,8 +3,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 35svh;
-  min-height: 14rem;
+  height: 45.5svh;
+  min-height: 18.2rem;
   overflow: hidden;
   isolation: isolate;
   color: var(--white);

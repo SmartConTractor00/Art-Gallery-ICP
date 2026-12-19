@@ -1,3 +1,5 @@
+/* The bar is fixed and pages reserve only its resting height, so it can grow
+   over the content on hover without moving anything below it. */
 .navbar {
   position: fixed;
   inset: 0 0 auto;
@@ -10,6 +12,7 @@
   overflow: hidden;
   /* Keeps it above the artworks that grow from under it. */
   view-transition-name: navbar;
+  transition: height var(--nav-motion);
 }
 
 .links,
@@ -113,6 +116,10 @@
 }
 
 @media (hover: hover) {
+  .navbar:hover {
+    height: calc(var(--nav-height) + 1.25rem);
+  }
+
   .button:hover::after,
   .back:hover::after {
     visibility: visible;
@@ -146,7 +153,9 @@
 
 /* Phones held upright: a bar with a button, and the links as a sliding menu. */
 @media (max-width: 40rem) and (orientation: portrait) and (pointer: coarse) {
-  .navbar {
+  .navbar,
+  .navbar:hover {
+    height: var(--nav-height);
     border-width: var(--nav-border);
   }
 
