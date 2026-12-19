@@ -35,9 +35,9 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  padding: 4rem 1.5rem 1.25rem;
+  padding: 1.25rem 1.5rem;
   /* Keeps the white text readable on any picture. */
-  background: linear-gradient(transparent, rgb(0 0 0 / 75%) 4rem);
+  background: rgb(0 0 0 / 40%);
 }
 
 .caption svg {
