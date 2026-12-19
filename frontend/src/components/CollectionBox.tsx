@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import type { Collection } from "../content/types.ts";
 import { formatDate } from "../formatDate.ts";
+import { fromParent } from "../useGoBack.ts";
 import { Arrow } from "./Arrow.tsx";
 import { ImageFrame } from "./ImageFrame.tsx";
 import styles from "./CollectionBox.module.css";
@@ -19,7 +20,7 @@ export function CollectionBox({ collection }: { collection: Collection }) {
           <h2>
             <Link
               to={`/collections/${id}`}
-              state={{ fromCollections: true }}
+              state={fromParent}
               className={styles.link}
             >
               {title}

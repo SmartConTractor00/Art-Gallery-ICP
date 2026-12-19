@@ -1,0 +1,120 @@
+.page {
+  --arrow-size: 3rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* The footer starts below the window, so the artwork has it to itself. */
+  min-height: calc(100svh - var(--nav-height));
+  padding: 1.5rem var(--page-margin) 0;
+  background: var(--white);
+}
+
+.content {
+  display: grid;
+  gap: 2rem;
+}
+
+/* On phones, the text stands a little to the right below the artwork. */
+.information {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-left: 18%;
+  view-transition-name: artwork-information;
+}
+
+.information h1 {
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.details dt {
+  color: var(--dark-grey);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.cid {
+  overflow-wrap: anywhere;
+}
+
+/* The arrows stay at the bottom of the window while the page scrolls. */
+.arrows {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  margin: auto calc(0.75rem - var(--page-margin)) 0;
+  padding: 0.75rem 0;
+  pointer-events: none;
+}
+
+.previous,
+.next {
+  display: grid;
+  place-items: center;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  background: var(--white);
+  pointer-events: auto;
+}
+
+.next {
+  margin-left: auto;
+}
+
+.arrows svg {
+  width: 2rem;
+  height: auto;
+  stroke-width: 1.5;
+}
+
+/* Artwork a little left of the middle, text on the right. */
+@media (min-width: 48rem) {
+  .page {
+    padding: 2rem var(--page-margin) 0;
+  }
+
+  .content {
+    flex: 1;
+    grid-template-columns: auto minmax(0, 22rem);
+    justify-content: start;
+    align-items: start;
+    column-gap: clamp(2.5rem, 6vw, 7rem);
+    /* Room for the left arrow, and more of it in wide windows. */
+    padding-left: calc(3.25rem + (100vw - 48rem) * 0.2);
+    /* The arrows lie over the space beside the artwork, not below it. */
+    margin-bottom: calc(-1 * var(--arrow-size) - 2rem);
+  }
+
+  .artwork {
+    /* As large as the window allows, with more space below than above. */
+    width: min(54vw, (100svh - var(--nav-height) - 5.5rem) * var(--ratio));
+    min-width: 12rem;
+  }
+
+  .information {
+    margin-left: 0;
+    padding-top: min(16svh, 9rem);
+  }
+
+  .arrows {
+    margin-inline: calc(1rem - var(--page-margin));
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* Phones held sideways. */
+@media (min-width: 48rem) and (max-height: 30rem) {
+  .information {
+    padding-top: 0;
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { AnimationEvent, ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { useLocation, useNavigate, useNavigationType } from "react-router";
 import type { Location } from "react-router";
 import { useSwipe } from "./useSwipe.ts";
@@ -36,8 +37,10 @@ interface Drag {
 interface PageTransitionProps {
   /** Position of a page in the navigation order. */
   getPosition: (pathname: string) => number;
-  /** The page at a position in the navigation order, if there is one. */
-  getPathAt: (position: number) => string | undefined;
+  /** The page before (-1) or after (1) a page, if there is one. */
+  getNeighbour: (pathname: string, step: 1 | -1) => string | undefined;
+  /** Whether two pages change into each other instead of sliding. */
+  staysInPlace: (from: string, to: string) => boolean;
   /** Renders the page that belongs to a location. */
   children: (location: Location) => ReactNode;
 }
@@ -45,11 +48,13 @@ interface PageTransitionProps {
 /**
  * Slides the old page out and the new page in. Going to a later page moves
  * everything to the left, going to an earlier page to the right. On touch
- * screens, pages can also be swiped.
+ * screens, pages can also be swiped. Pages that stay in place use the browser's
+ * view transitions: elements with the same name move to their new place.
  */
 export function PageTransition({
   getPosition,
-  getPathAt,
+  getNeighbour,
+  staysInPlace,
   children,
 }: PageTransitionProps) {
   const location = useLocation();
@@ -62,13 +67,17 @@ export function PageTransition({
   });
 
   const { current, leaving, direction, swiped, drag } = view;
-  if (location.key !== current.location.key) {
-    const from = current.location.pathname;
-    const to = location.pathname;
-    const neighbour = drag?.neighbour;
-    const wasSwiped = neighbour?.location.pathname === to;
+  const from = current.location.pathname;
+  const to = location.pathname;
+  const neighbour = drag?.neighbour;
+  const wasSwiped = neighbour?.location.pathname === to;
+  const isInPlace = from !== to && !wasSwiped && staysInPlace(from, to);
+  const hasNewLocation = location.key !== current.location.key;
+  const morphs = hasNewLocation && isInPlace && canMorph();
+
+  if (hasNewLocation && !morphs) {
     setView(
-      from === to
+      from === to || isInPlace
         ? { ...view, current: { ...current, location } }
         : {
             current: {
@@ -77,14 +86,39 @@ export function PageTransition({
               location,
             },
             leaving: current,
-            direction:
-              getPosition(to) >= getPosition(from) ? "forward" : "backward",
+            direction: (
+              wasSwiped
+                ? drag?.side === "right"
+                : getPosition(to) >= getPosition(from)
+            )
+              ? "forward"
+              : "backward",
             swiped: wasSwiped,
           }
     );
   }
 
-  useScrollPosition((previousScroll) => {
+  // The browser needs a picture of the old page before the new one is shown.
+  useLayoutEffect(() => {
+    if (!morphs) return;
+    let isOutdated = false;
+    const transition = document.startViewTransition(() => {
+      if (isOutdated) return;
+      flushSync(() =>
+        setView(({ current }) => ({
+          current: { ...current, location },
+          direction: "forward",
+        }))
+      );
+    });
+    // The next page change can cut the animation short.
+    transition.ready.catch(() => {});
+    return () => {
+      isOutdated = true;
+    };
+  }, [morphs, location]);
+
+  useScrollPosition(current.location, (previousScroll) => {
     // The leaving page no longer scrolls, so keep it where the visitor left it.
     leavingRef.current?.style.setProperty("--scrolled", `${previousScroll}px`);
   });
@@ -100,8 +134,7 @@ export function PageTransition({
   }
 
   function getSwipeTarget(distance: number) {
-    const position = getPosition(current.location.pathname);
-    return getPathAt(position + (distance < 0 ? 1 : -1));
+    return getNeighbour(current.location.pathname, distance < 0 ? 1 : -1);
   }
 
   const swipeHandlers = useSwipe({
@@ -124,7 +157,12 @@ export function PageTransition({
       const isQuick =
         speed > QUICK_SWIPE.speed && Math.abs(distance) > QUICK_SWIPE.distance;
       if (target && (isFar || isQuick)) {
-        navigate(target);
+        // Pages in place share one history entry, so Back leaves them all.
+        const isInPlace = staysInPlace(current.location.pathname, target);
+        navigate(
+          target,
+          isInPlace ? { replace: true, state: location.state } : undefined
+        );
         return;
       }
 
@@ -178,6 +216,13 @@ export function PageTransition({
   );
 }
 
+function canMorph() {
+  return (
+    "startViewTransition" in document &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 function createLocation(pathname: string): Location {
   return { pathname, search: "", hash: "", state: null, key: pathname };
 }
@@ -206,8 +251,10 @@ function storeScrollPositions(positions: Map<string, number>) {
  * position. The browser's own restoration runs before the page exists, or
  * moves it while it still slides.
  */
-function useScrollPosition(onNavigate: (previousScroll: number) => void) {
-  const location = useLocation();
+function useScrollPosition(
+  location: Location,
+  onNavigate: (previousScroll: number) => void
+) {
   const entry = `${location.key} ${location.pathname}`;
   const navigationType = useNavigationType();
   const [positions] = useState(loadScrollPositions);

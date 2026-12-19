@@ -1,14 +1,9 @@
 import { useEffect, useState } from "react";
 import type { FocusEvent, KeyboardEvent, MouseEvent } from "react";
-import {
-  Link,
-  matchPath,
-  NavLink,
-  useLocation,
-  useNavigate,
-} from "react-router";
-import { findCollection } from "../content/collections.ts";
+import { Link, NavLink, useLocation } from "react-router";
+import { findCollectionByPath, isArtworkPath } from "../content/artworkPaths.ts";
 import { findPageIndex, sitePages } from "../pages.ts";
+import { useGoBack } from "../useGoBack.ts";
 import { Arrow } from "./Arrow.tsx";
 import styles from "./Navbar.module.css";
 
@@ -22,10 +17,14 @@ const PHONE_LAYOUT =
  * makes room for a single Back button.
  */
 export function Navbar() {
-  const { pathname, state } = useLocation();
-  const navigate = useNavigate();
-  const collectionId = matchPath("/collections/:id", pathname)?.params.id;
-  const isInCollection = findCollection(collectionId) !== undefined;
+  const { pathname } = useLocation();
+  const collection = findCollectionByPath(pathname);
+  const isInCollection = collection !== undefined;
+  const parentPath =
+    collection && isArtworkPath(pathname)
+      ? `/collections/${collection.id}`
+      : "/collections";
+  const goBack = useGoBack(parentPath);
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
 
@@ -46,12 +45,11 @@ export function Navbar() {
     if (next && !event.currentTarget.contains(next)) close();
   }
 
-  // Coming from the overview, going back also restores its scroll position.
   function handleBack(event: MouseEvent) {
     const isPlainClick = !(event.ctrlKey || event.metaKey || event.shiftKey);
-    if (!state?.fromCollections || !isPlainClick) return;
+    if (!isPlainClick) return;
     event.preventDefault();
-    navigate(-1);
+    goBack();
   }
 
   return (
@@ -98,7 +96,7 @@ export function Navbar() {
         ))}
       </div>
       <Link
-        to="/collections"
+        to={parentPath}
         className={styles.back}
         inert={!isInCollection}
         onClick={handleBack}

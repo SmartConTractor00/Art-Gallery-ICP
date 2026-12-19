@@ -98,6 +98,60 @@ a {
   }
 }
 
+/* Opening an artwork: it grows from its place in the collection. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* The same picture before and after needs no fading, which would flash white.
+   Only artworks without a counterpart fade. */
+::view-transition-old(.artwork),
+::view-transition-new(.artwork) {
+  animation-name: none;
+}
+
+::view-transition-new(.artwork):only-child {
+  animation-name: appear;
+}
+
+::view-transition-old(.artwork):only-child {
+  animation-name: appear;
+  animation-direction: reverse;
+}
+
+/* Waits until the moving artwork is mostly out of the way. */
+@keyframes appear {
+  from,
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Without this, artworks that return would pass over the navbar. */
+::view-transition-group(navbar) {
+  z-index: 1;
+}
+
+/* Its information comes in from the side, and leaves the same way. */
+::view-transition-new(artwork-information):only-child {
+  animation-name: from-the-side;
+}
+
+::view-transition-old(artwork-information):only-child {
+  animation-name: from-the-side;
+  animation-direction: reverse;
+}
+
+@keyframes from-the-side {
+  from {
+    opacity: 0;
+    transform: translateX(8rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

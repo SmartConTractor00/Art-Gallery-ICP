@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getArtworkImage } from "../content/manifest.ts";
 import type { Piece } from "../content/manifest.ts";
+import { loadedImages } from "../loadedImages.ts";
 import styles from "./Artwork.module.css";
 
 // IPFS gateways sometimes refuse a file that they deliver a moment later.
@@ -8,8 +9,9 @@ const RETRY_DELAYS = [1000, 3000, 8000];
 
 /** An artwork in its own proportions. Without a piece, an empty placeholder. */
 export function Artwork({ piece }: { piece?: Piece }) {
+  const image = piece && getArtworkImage(piece);
   const [status, setStatus] = useState<"loading" | "loaded" | "failed">(
-    "loading"
+    image?.src && loadedImages.has(image.src) ? "loaded" : "loading"
   );
   const [attempt, setAttempt] = useState(0);
   const retryDelay = RETRY_DELAYS[attempt];
@@ -23,13 +25,17 @@ export function Artwork({ piece }: { piece?: Piece }) {
     return () => clearTimeout(timer);
   }, [status, attempt, retryDelay]);
 
-  if (!piece) return <div className={styles.frame} />;
+  if (!piece || !image) return <div className={styles.frame} />;
 
-  const { src, width, height } = getArtworkImage(piece);
+  const { src, width, height } = image;
   return (
     <div
       className={styles.frame}
-      style={{ aspectRatio: `${width} / ${height}` }}
+      style={{
+        aspectRatio: `${width} / ${height}`,
+        // The same artwork on the next page grows or shrinks from this place.
+        viewTransitionName: `artwork-${piece.id}`,
+      }}
     >
       {src && status !== "failed" && (
         <img
@@ -40,7 +46,11 @@ export function Artwork({ piece }: { piece?: Piece }) {
           height={height}
           alt={piece.title}
           loading="lazy"
-          onLoad={() => setStatus("loaded")}
+          decoding="sync"
+          onLoad={() => {
+            loadedImages.add(src);
+            setStatus("loaded");
+          }}
           onError={() => setStatus("failed")}
         />
       )}

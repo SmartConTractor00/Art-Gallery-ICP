@@ -1,9 +1,11 @@
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { Artwork } from "../components/Artwork.tsx";
+import { getArtworkPath } from "../content/artworkPaths.ts";
 import { findCollection } from "../content/collections.ts";
 import { usePieces } from "../content/manifest.ts";
 import type { Collection } from "../content/types.ts";
 import { formatDate } from "../formatDate.ts";
+import { fromParent } from "../useGoBack.ts";
 import { NotFound } from "./NotFound.tsx";
 import styles from "./CollectionPage.module.css";
 
@@ -15,11 +17,9 @@ export function CollectionPage() {
 
 function Exhibition({ collection }: { collection: Collection }) {
   const { id, title, releaseDate, shownPieces } = collection;
-  const { pieces, hasFailed } = usePieces(id);
+  const { pieces, hasFailed } = usePieces(collection);
   // Placeholders keep the page's height the same while the manifest loads.
-  const artworks = pieces?.slice(0, shownPieces) ?? [
-    ...Array<undefined>(shownPieces),
-  ];
+  const artworks = pieces ?? [...Array<undefined>(shownPieces)];
 
   return (
     <main className={styles.page}>
@@ -36,7 +36,13 @@ function Exhibition({ collection }: { collection: Collection }) {
         <ul className={styles.artworks}>
           {artworks.map((piece, index) => (
             <li key={index}>
-              <Artwork key={piece?.id} piece={piece} />
+              {piece ? (
+                <Link to={getArtworkPath(id, piece.id)} state={fromParent}>
+                  <Artwork piece={piece} />
+                </Link>
+              ) : (
+                <Artwork />
+              )}
             </li>
           ))}
         </ul>

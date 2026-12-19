@@ -1,4 +1,5 @@
 .frame {
+  view-transition-class: artwork;
   display: grid;
   place-items: center;
   aspect-ratio: 1;

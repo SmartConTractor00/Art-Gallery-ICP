@@ -8,6 +8,8 @@
   border-width: var(--nav-border) 0;
   /* Hides what slides in and out. The phone menu is fixed, so it still shows. */
   overflow: hidden;
+  /* Keeps it above the artworks that grow from under it. */
+  view-transition-name: navbar;
 }
 
 .links,
