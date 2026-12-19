@@ -7,8 +7,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.section}>
-        <p>gundars.xyz</p>
-        <p>© 2027 Gundars</p>
+        <p className={styles.heading}>© 2027 Gundars</p>
       </div>
       <nav className={styles.section} aria-label="Explore">
         <h2 className={styles.heading}>Explore</h2>
