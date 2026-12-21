@@ -31,8 +31,13 @@ export function About() {
           abstract faces came slowly, and much later. This is the way there.
         </p>
       </Container>
-      {chapters.map((chapter) => (
-        <ChapterBox key={chapter.id} chapter={chapter} pieces={pieces} />
+      {chapters.map((chapter, index) => (
+        <ChapterBox
+          key={chapter.id}
+          chapter={chapter}
+          pieces={pieces}
+          textSide={index % 2 === 0 ? "left" : "right"}
+        />
       ))}
     </PageLayout>
   );
@@ -41,40 +46,50 @@ export function About() {
 interface ChapterBoxProps {
   chapter: Chapter;
   pieces?: Piece[];
+  /** Chapters without a large photo have their text beside the grid. */
+  textSide: "left" | "right";
 }
 
-function ChapterBox({ chapter, pieces }: ChapterBoxProps) {
+/** One chapter, small enough to be seen whole on one screen. */
+function ChapterBox({ chapter, pieces, textSide }: ChapterBoxProps) {
   const { id, period, title, caption, feature, images, link } = chapter;
+  const layout = feature ? styles.withFeature : styles[textSide];
 
   return (
     <div className={styles.chapter}>
       <Container tone="light" framed>
-        <h2>
-          {period} — {title}
-        </h2>
-        {feature && (
-          <Photo image={feature} pieces={pieces} size="preview" />
-        )}
-        <ul className={styles.grid}>
-          {images.map((image) => (
-            <li key={image.file}>
-              <Photo image={image} pieces={pieces} size="thumb" />
-            </li>
-          ))}
-        </ul>
-        {caption ? (
-          <p>{caption}</p>
-        ) : (
-          <p className={styles.missing}>[caption — chapter {id}]</p>
-        )}
-        {link && (
-          <p>
-            <Link to={link.to} className={styles.link}>
-              <Arrow direction="right" />
-              {link.label}
-            </Link>
-          </p>
-        )}
+        <div className={`${styles.layout} ${layout}`}>
+          <h2 className={styles.heading}>
+            {period} — {title}
+          </h2>
+          <div className={styles.images}>
+            {feature && (
+              <Photo image={feature} pieces={pieces} size="preview" />
+            )}
+            <ul className={styles.grid}>
+              {images.map((image) => (
+                <li key={image.file}>
+                  <Photo image={image} pieces={pieces} size="thumb" />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className={styles.text}>
+            {caption ? (
+              <p>{caption}</p>
+            ) : (
+              <p className={styles.missing}>[caption — chapter {id}]</p>
+            )}
+            {link && (
+              <p>
+                <Link to={link.to} className={styles.link}>
+                  <Arrow direction="right" />
+                  {link.label}
+                </Link>
+              </p>
+            )}
+          </div>
+        </div>
       </Container>
     </div>
   );
@@ -104,7 +119,7 @@ function Photo({ image, pieces, size }: PhotoProps) {
     >
       <Artwork
         image={shown}
-        sizes="(min-width: 72rem) 34rem, (min-width: 48rem) 46vw, 42vw"
+        sizes="(min-width: 48rem) 20rem, 42vw"
       />
     </Link>
   );

@@ -25,6 +25,62 @@
   display: block;
 }
 
+/* Phones: heading, photos, text, one below the other. */
+.layout {
+  display: grid;
+  grid-template-areas: "heading" "images" "text";
+  gap: 1rem;
+}
+
+.heading {
+  grid-area: heading;
+}
+
+.images {
+  grid-area: images;
+}
+
+.text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.withFeature .images {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Every chapter fits on one screen: the photos take the height that is left
+   after the navbar, the box and its text. */
+@media (min-width: 48rem) {
+  .layout {
+    --photos: min(100svh - var(--nav-height) - 9rem, 60%);
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    grid-template-rows: auto 1fr;
+  }
+
+  .left {
+    grid-template-columns: minmax(0, 1fr) var(--photos);
+    grid-template-areas: "heading images" "text images";
+  }
+
+  .right {
+    grid-template-columns: var(--photos) minmax(0, 1fr);
+    grid-template-areas: "images heading" "images text";
+  }
+
+  /* The first sketch large, the others in a grid of the same height. */
+  .withFeature {
+    --photos: min(100svh - var(--nav-height) - 13rem, 50% - 0.25rem);
+  }
+
+  .withFeature .images {
+    grid-template-columns: repeat(2, var(--photos));
+  }
+}
+
 .missing {
   color: var(--dark-grey);
 }

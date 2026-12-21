@@ -21,7 +21,7 @@ export function JourneyPhotoPage() {
   const piece = findPiece(pieces, file);
   const photo = found && getJourneyPhoto(piece, found.image, "preview");
 
-  // Only photos that are on IPFS have a page.
+  // Only photos with a file have a page.
   if (!found || hasFailed || (pieces && !photo)) return <NotFound />;
 
   const { chapter } = found;

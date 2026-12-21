@@ -29,6 +29,8 @@ interface Variant {
   /** "ipfs://<folder CID>/<file>". Missing until the file is on IPFS. */
   ipfs?: string;
   cid?: string;
+  /** The file next to the manifest, for example "preview/J1-1.webp". */
+  path?: string;
 }
 
 const loadedManifests = new Map<string, Piece[]>();
@@ -76,9 +78,14 @@ export function usePieces(collection: Collection) {
   return { pieces: pieces?.slice(0, collection.shownPieces), hasFailed };
 }
 
-/** The address of a file on IPFS, through the configured gateway. */
-export function getUrl(variant: Variant | undefined) {
-  return variant?.ipfs?.replace("ipfs://", IPFS_GATEWAY);
+/**
+ * The address of a file on IPFS, through the configured gateway. Given the
+ * manifest's name, a file that is not on IPFS yet comes from next to the
+ * manifest, so photos can be checked before they are uploaded.
+ */
+export function getUrl(variant: Variant | undefined, manifest?: string) {
+  if (variant?.ipfs) return variant.ipfs.replace("ipfs://", IPFS_GATEWAY);
+  if (manifest && variant?.path) return `/data/${manifest}/${variant.path}`;
 }
 
 /** The best version of a piece that is on IPFS. */

@@ -44,38 +44,39 @@ export function findPiece(pieces: Piece[] | undefined, file: string) {
   return pieces?.find((piece) => piece.file === file);
 }
 
-/** A journey photo as it is shown, or undefined while it is not on IPFS. */
+/** A journey photo as it is shown, or undefined while there is no file. */
 export function getJourneyPhoto(
   piece: Piece | undefined,
   image: JourneyImage,
   size: "thumb" | "preview"
 ): ShownImage | undefined {
   const { preview, thumb } = piece?.variants ?? {};
-  if (!preview?.ipfs) return;
-  const small = thumb?.ipfs ? thumb : preview;
+  const url = (variant: typeof preview) => getUrl(variant, JOURNEY_MANIFEST);
+  if (!url(preview) || !preview) return;
+  const small = url(thumb) && thumb ? thumb : preview;
   const variant = size === "thumb" ? small : preview;
   return {
-    src: getUrl(variant),
+    src: url(variant),
     // Wide windows get the larger version, so the grid stays sharp.
     srcSet:
       size === "thumb"
-        ? `${getUrl(small)} ${small.width}w, ${getUrl(preview)} ${preview.width}w`
+        ? `${url(small)} ${small.width}w, ${url(preview)} ${preview.width}w`
         : undefined,
     width: variant.width,
     height: variant.height,
     alt: image.alt,
     name: `photo-${image.file}`,
-    backdrop: size === "preview" ? getUrl(small) : undefined,
+    backdrop: size === "preview" ? url(small) : undefined,
   };
 }
 
-/** The photo some steps away in the same chapter, among those on IPFS. */
+/** The photo some steps away in the same chapter, among those shown. */
 export function getNeighbourJourneyImage(file: string, step: number) {
   const chapter = findJourneyImage(file)?.chapter;
   const pieces = getLoadedManifest(JOURNEY_MANIFEST);
   if (!chapter || !pieces) return;
-  const shown = getChapterImages(chapter).filter(
-    (image) => findPiece(pieces, image.file)?.variants.preview.ipfs
+  const shown = getChapterImages(chapter).filter((image) =>
+    getJourneyPhoto(findPiece(pieces, image.file), image, "preview")
   );
   const index = shown.findIndex((image) => image.file === file);
   return index === -1 ? undefined : shown[index + step];
