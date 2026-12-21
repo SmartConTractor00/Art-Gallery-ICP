@@ -36,24 +36,25 @@ export function Provenance() {
   );
 }
 
-/** The artist's text, or an outline of what it will cover. */
+/** The artist's text: paragraphs, subheadings and lists. */
 function SectionText({ section }: { section: ProvenanceSection }) {
-  if (section.text) {
-    return section.text.split(/\n\s*\n/).map((paragraph) => (
-      <p key={paragraph} className={styles.text}>
-        {paragraph}
-      </p>
-    ));
-  }
-
   return (
     <div className={styles.text}>
-      <p>[Text to come. This part will cover:]</p>
-      <ul className={styles.topics}>
-        {section.topics.map((topic) => (
-          <li key={topic}>{topic}</li>
-        ))}
-      </ul>
+      {section.text.map((block) => {
+        if (block.startsWith("### ")) {
+          return <h3 key={block}>{block.slice(4)}</h3>;
+        }
+        if (block.startsWith("- ")) {
+          return (
+            <ul key={block} className={styles.list}>
+              {block.split("\n").map((line) => (
+                <li key={line}>{line.replace(/^- /, "")}</li>
+              ))}
+            </ul>
+          );
+        }
+        return <p key={block}>{block}</p>;
+      })}
     </div>
   );
 }
