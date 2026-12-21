@@ -37,7 +37,7 @@ function Exhibition({ collection }: { collection: Collection }) {
           {artworks.map((piece, index) => (
             <li key={index}>
               {piece ? (
-                <Link to={getArtworkPath(id, piece.id)} state={fromParent}>
+                <Link to={getArtworkPath(id, piece)} state={fromParent}>
                   <Artwork image={getArtworkPhoto(piece)} />
                 </Link>
               ) : (

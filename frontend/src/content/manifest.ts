@@ -33,6 +33,19 @@ interface Variant {
   path?: string;
 }
 
+/**
+ * The piece's number in its collection, taken from the end of its internal ID:
+ * "C-BGN-0042" is "42". The artwork's address uses it, so it must never change.
+ */
+export function getPieceNumber(piece: Piece) {
+  const digits = /\d+$/.exec(piece.id)?.[0];
+  return digits ? String(Number(digits)) : piece.id;
+}
+
+export function findPieceByNumber(pieces: Piece[] | undefined, number: string) {
+  return pieces?.find((piece) => getPieceNumber(piece) === number);
+}
+
 const loadedManifests = new Map<string, Piece[]>();
 
 async function loadManifest(name: string) {

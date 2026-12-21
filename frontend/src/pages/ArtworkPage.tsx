@@ -2,6 +2,7 @@ import { useLocation, useParams } from "react-router";
 import { ImageViewer } from "../components/ImageViewer.tsx";
 import { findCollection } from "../content/collections.ts";
 import {
+  findPieceByNumber,
   getArtworkImage,
   getArtworkPhoto,
   usePieces,
@@ -14,10 +15,10 @@ import { NotFound } from "./NotFound.tsx";
 import styles from "./ArtworkPage.module.css";
 
 export function ArtworkPage() {
-  const { id, pieceId } = useParams();
+  const { id, number } = useParams();
   const collection = findCollection(id);
-  return collection && pieceId ? (
-    <Artwork collection={collection} pieceId={pieceId} />
+  return collection && number ? (
+    <Artwork collection={collection} number={number} />
   ) : (
     <NotFound />
   );
@@ -25,19 +26,20 @@ export function ArtworkPage() {
 
 interface ArtworkProps {
   collection: Collection;
-  pieceId: string;
+  /** The piece's number in the address: "42". */
+  number: string;
 }
 
 /** One artwork, with its information on the right. */
-function Artwork({ collection, pieceId }: ArtworkProps) {
+function Artwork({ collection, number }: ArtworkProps) {
   const { pieces, hasFailed } = usePieces(collection);
   const { pathname } = useLocation();
-  const piece = pieces?.find(({ id }) => id === pieceId);
+  const piece = findPieceByNumber(pieces, number);
   if (pieces && !piece) return <NotFound />;
 
   const toNeighbour = (neighbour?: Piece) =>
     neighbour && {
-      path: getArtworkPath(collection.id, neighbour.id),
+      path: getArtworkPath(collection.id, neighbour),
       label: neighbour.title,
       src: getArtworkImage(neighbour).src,
     };

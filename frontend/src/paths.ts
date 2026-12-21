@@ -1,15 +1,21 @@
 import { matchPath } from "react-router";
 import { findCollection } from "./content/collections.ts";
 import { findJourneyImage, getNeighbourJourneyImage } from "./content/journey.ts";
-import { getLoadedPieces } from "./content/manifest.ts";
+import {
+  findPieceByNumber,
+  getLoadedPieces,
+  getPieceNumber,
+} from "./content/manifest.ts";
+import type { Piece } from "./content/manifest.ts";
 
 // Pages below the main pages: collections, their artworks and the photos on
-// About.
-export const ARTWORK_ROUTE = "/collections/:id/:pieceId";
+// About. Artwork addresses are permanent: each token's metadata links to one.
+export const ARTWORK_ROUTE = "/collections/:id/:number";
 export const JOURNEY_PHOTO_ROUTE = "/about/:file";
 
-export function getArtworkPath(collectionId: string, pieceId: string) {
-  return `/collections/${collectionId}/${pieceId}`;
+/** "/collections/beginnings/42" */
+export function getArtworkPath(collectionId: string, piece: Piece) {
+  return `/collections/${collectionId}/${getPieceNumber(piece)}`;
 }
 
 export function getJourneyPhotoPath(file: string) {
@@ -48,10 +54,11 @@ export function getPlace(pathname: string) {
 
 /** The artwork some steps after this one, if there is one. */
 export function getNeighbourArtwork(pathname: string, step: number) {
-  const pieceId = matchPath(ARTWORK_ROUTE, pathname)?.params.pieceId;
+  const number = matchPath(ARTWORK_ROUTE, pathname)?.params.number ?? "";
   const collection = findCollectionByPath(pathname);
   const pieces = collection && getLoadedPieces(collection);
-  const index = pieces?.findIndex(({ id }) => id === pieceId) ?? -1;
+  const piece = findPieceByNumber(pieces, number);
+  const index = piece ? (pieces?.indexOf(piece) ?? -1) : -1;
   return index === -1 ? undefined : pieces?.[index + step];
 }
 
@@ -72,5 +79,5 @@ export function getNeighbourViewerPath(pathname: string, step: 1 | -1) {
   }
   const collection = findCollectionByPath(pathname);
   const piece = getNeighbourArtwork(pathname, step);
-  return collection && piece && getArtworkPath(collection.id, piece.id);
+  return collection && piece && getArtworkPath(collection.id, piece);
 }
