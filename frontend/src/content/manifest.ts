@@ -1,22 +1,25 @@
 import { useEffect, useState } from "react";
 import { IPFS_GATEWAY } from "../config.ts";
-import type { Collection } from "./types.ts";
+import type { Collection, ShownImage } from "./types.ts";
 
-// The parts of a collection's manifest.json that the website uses. The file is
-// made by the artist's media script.
+// The parts of a manifest.json that the website uses. The artist's media script
+// makes one for each collection, and one for the photos on About.
 interface Manifest {
   pieces: Piece[];
 }
 
 export interface Piece {
   id: string;
+  /** The file's name without extension: "B-001" or "J1-1". */
+  file: string;
   title: string;
   /** Both are empty until the artist fills them in. */
-  year: string;
-  description: string;
+  year?: string;
+  description?: string;
   variants: {
-    full: Variant;
+    full?: Variant;
     preview: Variant;
+    thumb?: Variant;
   };
 }
 
@@ -28,44 +31,68 @@ interface Variant {
   cid?: string;
 }
 
-const loadedManifests = new Map<string, Manifest>();
+const loadedManifests = new Map<string, Piece[]>();
 
-async function loadManifest(collectionId: string) {
-  const response = await fetch(`/data/${collectionId}/manifest.json`);
+async function loadManifest(name: string) {
+  const response = await fetch(`/data/${name}/manifest.json`);
   if (!response.ok) throw new Error(`Manifest: HTTP ${response.status}`);
   const manifest: Manifest = await response.json();
-  loadedManifests.set(collectionId, manifest);
+  loadedManifests.set(name, manifest.pieces);
 }
 
-/** The shown pieces of a collection whose manifest is already here. */
-export function getLoadedPieces({ id, shownPieces }: Collection) {
-  return loadedManifests.get(id)?.pieces.slice(0, shownPieces);
+/** The pieces of a manifest that is already here. */
+export function getLoadedManifest(name: string) {
+  return loadedManifests.get(name);
 }
 
-/** The shown pieces of a collection, or undefined while they load. */
-export function usePieces(collection: Collection) {
-  const collectionId = collection.id;
-  const [pieces, setPieces] = useState(() => getLoadedPieces(collection));
+/** The pieces of a manifest, or undefined while it loads. */
+export function useManifest(name: string) {
+  const [pieces, setPieces] = useState(() => loadedManifests.get(name));
   const [hasFailed, setHasFailed] = useState(false);
 
   useEffect(() => {
     if (pieces) return;
     let isActive = true;
-    loadManifest(collectionId).then(
-      () => isActive && setPieces(getLoadedPieces(collection)),
+    loadManifest(name).then(
+      () => isActive && setPieces(loadedManifests.get(name)),
       () => isActive && setHasFailed(true)
     );
     return () => {
       isActive = false;
     };
-  }, [collection, collectionId, pieces]);
+  }, [name, pieces]);
 
   return { pieces, hasFailed };
+}
+
+/** The shown pieces of a collection whose manifest is already here. */
+export function getLoadedPieces({ id, shownPieces }: Collection) {
+  return loadedManifests.get(id)?.slice(0, shownPieces);
+}
+
+/** The shown pieces of a collection, or undefined while they load. */
+export function usePieces(collection: Collection) {
+  const { pieces, hasFailed } = useManifest(collection.id);
+  return { pieces: pieces?.slice(0, collection.shownPieces), hasFailed };
+}
+
+/** The address of a file on IPFS, through the configured gateway. */
+export function getUrl(variant: Variant | undefined) {
+  return variant?.ipfs?.replace("ipfs://", IPFS_GATEWAY);
 }
 
 /** The best version of a piece that is on IPFS. */
 export function getArtworkImage(piece: Piece) {
   const { full, preview } = piece.variants;
-  const { ipfs, cid, width, height } = full.ipfs ? full : preview;
-  return { src: ipfs?.replace("ipfs://", IPFS_GATEWAY), cid, width, height };
+  const { cid, width, height } = full?.ipfs ? full : preview;
+  return { src: getUrl(full?.ipfs ? full : preview), cid, width, height };
+}
+
+/** An artwork as it is shown. */
+export function getArtworkPhoto(piece: Piece): ShownImage {
+  return {
+    ...getArtworkImage(piece),
+    alt: piece.title,
+    name: `artwork-${piece.id}`,
+  };
 }

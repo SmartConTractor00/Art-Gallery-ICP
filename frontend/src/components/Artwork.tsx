@@ -1,15 +1,21 @@
 import { useEffect, useState } from "react";
-import { getArtworkImage } from "../content/manifest.ts";
-import type { Piece } from "../content/manifest.ts";
+import type { CSSProperties } from "react";
+import type { ShownImage } from "../content/types.ts";
 import { loadedImages } from "../loadedImages.ts";
 import styles from "./Artwork.module.css";
 
 // IPFS gateways sometimes refuse a file that they deliver a moment later.
 const RETRY_DELAYS = [1000, 3000, 8000];
 
-/** An artwork in its own proportions. Without a piece, an empty placeholder. */
-export function Artwork({ piece }: { piece?: Piece }) {
-  const image = piece && getArtworkImage(piece);
+interface ArtworkProps {
+  /** Without an image, an empty placeholder. */
+  image?: ShownImage;
+  /** The width of the image on the page, for choosing from srcSet. */
+  sizes?: string;
+}
+
+/** An image from IPFS in its own proportions, sharp corners and all. */
+export function Artwork({ image, sizes }: ArtworkProps) {
   const [status, setStatus] = useState<"loading" | "loaded" | "failed">(
     image?.src && loadedImages.has(image.src) ? "loaded" : "loading"
   );
@@ -25,26 +31,28 @@ export function Artwork({ piece }: { piece?: Piece }) {
     return () => clearTimeout(timer);
   }, [status, attempt, retryDelay]);
 
-  if (!piece || !image) return <div className={styles.frame} />;
+  if (!image) return <div className={styles.frame} />;
 
-  const { src, width, height } = image;
+  const { src, srcSet, width, height, alt, name, backdrop } = image;
+  const style: CSSProperties = {
+    aspectRatio: `${width} / ${height}`,
+    // The same image on the next page grows or shrinks from this place.
+    viewTransitionName: name,
+    backgroundImage: backdrop && `url("${backdrop}")`,
+  };
+
   return (
-    <div
-      className={styles.frame}
-      style={{
-        aspectRatio: `${width} / ${height}`,
-        // The same artwork on the next page grows or shrinks from this place.
-        viewTransitionName: `artwork-${piece.id}`,
-      }}
-    >
+    <div className={styles.frame} style={style}>
       {src && status !== "failed" && (
         <img
           className={status === "loaded" ? styles.loaded : styles.image}
           key={attempt}
           src={src}
+          srcSet={srcSet}
+          sizes={srcSet && sizes}
           width={width}
           height={height}
-          alt={piece.title}
+          alt={alt}
           loading="lazy"
           decoding="sync"
           onLoad={() => {
@@ -55,7 +63,9 @@ export function Artwork({ piece }: { piece?: Piece }) {
         />
       )}
       {(!src || (status === "failed" && retryDelay === undefined)) && (
-        <p className={styles.message}>{piece.title} could not be loaded.</p>
+        <p className={styles.message}>
+          {alt || "The image"} could not be loaded.
+        </p>
       )}
     </div>
   );

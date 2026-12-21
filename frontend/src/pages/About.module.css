@@ -1,0 +1,54 @@
+.intro {
+  max-width: 38rem;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--light-grey);
+  font-size: 0.8rem;
+}
+
+.photo {
+  display: block;
+}
+
+.missing {
+  color: var(--dark-grey);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+/* Chapters fade in as they come into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chapter {
+      animation: fade-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

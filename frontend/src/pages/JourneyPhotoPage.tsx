@@ -1,0 +1,49 @@
+import { useParams } from "react-router";
+import { ImageViewer } from "../components/ImageViewer.tsx";
+import type { Neighbour } from "../components/ImageViewer.tsx";
+import {
+  findJourneyImage,
+  findPiece,
+  getJourneyPhoto,
+  getNeighbourJourneyImage,
+  JOURNEY_MANIFEST,
+} from "../content/journey.ts";
+import type { JourneyImage } from "../content/journey.ts";
+import { useManifest } from "../content/manifest.ts";
+import { getJourneyPhotoPath } from "../paths.ts";
+import { NotFound } from "./NotFound.tsx";
+
+/** A photo from the journey on About, large and without information. */
+export function JourneyPhotoPage() {
+  const { file = "" } = useParams();
+  const found = findJourneyImage(file);
+  const { pieces, hasFailed } = useManifest(JOURNEY_MANIFEST);
+  const piece = findPiece(pieces, file);
+  const photo = found && getJourneyPhoto(piece, found.image, "preview");
+
+  // Only photos that are on IPFS have a page.
+  if (!found || hasFailed || (pieces && !photo)) return <NotFound />;
+
+  const { chapter } = found;
+  const toNeighbour = (image?: JourneyImage): Neighbour | undefined =>
+    image && {
+      path: getJourneyPhotoPath(image.file),
+      label: image.alt || `Photo ${image.file}`,
+      src: getJourneyPhoto(findPiece(pieces, image.file), image, "preview")
+        ?.src,
+    };
+
+  return (
+    <ImageViewer
+      title={`${chapter.period} — ${chapter.title}`}
+      image={photo}
+      parentPath="/about"
+      previous={toNeighbour(getNeighbourJourneyImage(file, -1))}
+      next={toNeighbour(getNeighbourJourneyImage(file, 1))}
+    >
+      <h1 className="visually-hidden">
+        {found.image.alt || `Photo ${file}`}, {chapter.period} — {chapter.title}
+      </h1>
+    </ImageViewer>
+  );
+}

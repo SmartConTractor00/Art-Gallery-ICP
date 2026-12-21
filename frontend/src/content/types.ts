@@ -17,6 +17,20 @@ export interface EntryImage {
   sizes?: string;
 }
 
+/** An image from IPFS as a page shows it. */
+export interface ShownImage {
+  /** Missing while the file is not on IPFS. */
+  src?: string;
+  srcSet?: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Unique on the page: the same image on the next page grows from here. */
+  name: string;
+  /** A smaller version that is shown until the image arrives. */
+  backdrop?: string;
+}
+
 export interface Collection {
   id: string;
   title: string;

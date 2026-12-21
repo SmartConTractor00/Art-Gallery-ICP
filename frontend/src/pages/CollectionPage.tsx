@@ -1,10 +1,10 @@
 import { Link, useParams } from "react-router";
 import { Artwork } from "../components/Artwork.tsx";
-import { getArtworkPath } from "../content/artworkPaths.ts";
 import { findCollection } from "../content/collections.ts";
-import { usePieces } from "../content/manifest.ts";
+import { getArtworkPhoto, usePieces } from "../content/manifest.ts";
 import type { Collection } from "../content/types.ts";
 import { formatDate } from "../formatDate.ts";
+import { getArtworkPath } from "../paths.ts";
 import { fromParent } from "../useGoBack.ts";
 import { NotFound } from "./NotFound.tsx";
 import styles from "./CollectionPage.module.css";
@@ -38,7 +38,7 @@ function Exhibition({ collection }: { collection: Collection }) {
             <li key={index}>
               {piece ? (
                 <Link to={getArtworkPath(id, piece.id)} state={fromParent}>
-                  <Artwork piece={piece} />
+                  <Artwork image={getArtworkPhoto(piece)} />
                 </Link>
               ) : (
                 <Artwork />

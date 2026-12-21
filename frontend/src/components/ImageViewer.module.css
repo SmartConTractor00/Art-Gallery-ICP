@@ -1,0 +1,75 @@
+.page {
+  --arrow-size: 3rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* The footer starts below the window, so the image has it to itself. */
+  min-height: calc(100svh - var(--nav-height));
+  padding: 1.5rem var(--page-margin) 0;
+  background: var(--white);
+}
+
+.content {
+  display: grid;
+  gap: 2rem;
+}
+
+/* The arrows stay at the bottom of the window while the page scrolls. */
+.arrows {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  margin: auto calc(0.75rem - var(--page-margin)) 0;
+  padding: 0.75rem 0;
+  pointer-events: none;
+}
+
+.previous,
+.next {
+  display: grid;
+  place-items: center;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  background: var(--white);
+  pointer-events: auto;
+}
+
+.next {
+  margin-left: auto;
+}
+
+.arrows svg {
+  width: 2rem;
+  height: auto;
+  stroke-width: 1.5;
+}
+
+/* Image a little left of the middle, information on the right. */
+@media (min-width: 48rem) {
+  .page {
+    padding: 2rem var(--page-margin) 0;
+  }
+
+  .content {
+    flex: 1;
+    grid-template-columns: auto minmax(0, 22rem);
+    justify-content: start;
+    align-items: start;
+    column-gap: clamp(2.5rem, 6vw, 7rem);
+    /* Room for the left arrow, and more of it in wide windows. */
+    padding-left: calc(3.25rem + (100vw - 48rem) * 0.2);
+    /* The arrows lie over the space beside the image, not below it. */
+    margin-bottom: calc(-1 * var(--arrow-size) - 2rem);
+  }
+
+  .image {
+    /* As large as the window allows, with more space below than above. */
+    width: min(54vw, (100svh - var(--nav-height) - 5.5rem) * var(--ratio));
+    min-width: 12rem;
+  }
+
+  .arrows {
+    margin-inline: calc(1rem - var(--page-margin));
+    padding-bottom: 1.25rem;
+  }
+}

@@ -22,8 +22,3 @@ export const provenance: Entry[] = [
   { id: "nft-ownership", title: "NFT ownership", text },
   { id: "policies", title: "Policies", text },
 ];
-
-export const journey: Entry[] = [
-  { id: "journey-1", title: "[Journey photo 1]", text },
-  { id: "journey-2", title: "[Journey photo 2]", text },
-];

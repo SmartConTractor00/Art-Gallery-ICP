@@ -1,0 +1,66 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "period": "until ~2021",
+      "title": "Shoes",
+      "caption": null,
+      "images": [
+        { "file": "J1-1", "alt": "" },
+        { "file": "J1-2", "alt": "" },
+        { "file": "J1-3", "alt": "" },
+        { "file": "J1-4", "alt": "" }
+      ]
+    },
+    {
+      "id": 2,
+      "period": "~2022",
+      "title": "Funny characters",
+      "caption": null,
+      "images": [
+        { "file": "J2-1", "alt": "" },
+        { "file": "J2-2", "alt": "" },
+        { "file": "J2-3", "alt": "" },
+        { "file": "J2-4", "alt": "" }
+      ]
+    },
+    {
+      "id": 3,
+      "period": "2023–2026",
+      "title": "The first abstract face, and the others",
+      "caption": null,
+      "feature": { "file": "J3-0", "alt": "" },
+      "images": [
+        { "file": "J3-1", "alt": "" },
+        { "file": "J3-2", "alt": "" },
+        { "file": "J3-3", "alt": "" },
+        { "file": "J3-4", "alt": "" }
+      ]
+    },
+    {
+      "id": 4,
+      "period": "2023–2026",
+      "title": "Remakes & prints",
+      "caption": null,
+      "images": [
+        { "file": "J4-1", "alt": "" },
+        { "file": "J4-2", "alt": "" },
+        { "file": "J4-3", "alt": "" },
+        { "file": "J4-4", "alt": "" }
+      ]
+    },
+    {
+      "id": 5,
+      "period": "2026",
+      "title": "Beginnings",
+      "caption": null,
+      "images": [
+        { "file": "J5-1", "alt": "" },
+        { "file": "J5-2", "alt": "" },
+        { "file": "J5-3", "alt": "" },
+        { "file": "J5-4", "alt": "" }
+      ],
+      "link": { "label": "Beginnings", "to": "/collections/beginnings" }
+    }
+  ]
+}

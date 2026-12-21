@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FocusEvent, KeyboardEvent, MouseEvent } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { findCollectionByPath, isArtworkPath } from "../content/artworkPaths.ts";
+import { getParentPath } from "../paths.ts";
 import { findPageIndex, sitePages } from "../pages.ts";
 import { useGoBack } from "../useGoBack.ts";
 import { Arrow } from "./Arrow.tsx";
@@ -18,13 +18,10 @@ const PHONE_LAYOUT =
  */
 export function Navbar() {
   const { pathname } = useLocation();
-  const collection = findCollectionByPath(pathname);
-  const isInCollection = collection !== undefined;
-  const parentPath =
-    collection && isArtworkPath(pathname)
-      ? `/collections/${collection.id}`
-      : "/collections";
-  const goBack = useGoBack(parentPath);
+  const parentPath = getParentPath(pathname);
+  // Below a main page, the navbar becomes a single Back button.
+  const isBelow = parentPath !== undefined;
+  const goBack = useGoBack(parentPath ?? "/");
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
 
@@ -55,13 +52,13 @@ export function Navbar() {
   return (
     <nav
       className={
-        isInCollection ? `${styles.navbar} ${styles.inside}` : styles.navbar
+        isBelow ? `${styles.navbar} ${styles.inside}` : styles.navbar
       }
       aria-label="Main"
       onKeyDown={handleKeyDown}
       onBlur={handleBlur}
     >
-      <div className={styles.bar} inert={isInCollection}>
+      <div className={styles.bar} inert={isBelow}>
         <span className={styles.pageName}>
           {sitePages[findPageIndex(pathname)]?.label}
         </span>
@@ -80,7 +77,7 @@ export function Navbar() {
       </div>
       <div
         id="main-menu"
-        inert={isInCollection}
+        inert={isBelow}
         className={isOpen ? `${styles.links} ${styles.open}` : styles.links}
       >
         {sitePages.map(({ path, label }) => (
@@ -96,9 +93,9 @@ export function Navbar() {
         ))}
       </div>
       <Link
-        to={parentPath}
+        to={parentPath ?? "/"}
         className={styles.back}
-        inert={!isInCollection}
+        inert={!isBelow}
         onClick={handleBack}
       >
         <Arrow direction="left" />
