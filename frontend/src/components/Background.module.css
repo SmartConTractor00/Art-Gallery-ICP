@@ -43,6 +43,6 @@
 .veil {
   position: absolute;
   inset: 0;
-  background: var(--veil-color, var(--light-grey));
+  background: var(--veil-color, var(--light-gray));
   opacity: var(--veil);
 }

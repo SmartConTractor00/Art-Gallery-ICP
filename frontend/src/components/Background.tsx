@@ -9,13 +9,13 @@ import webp2560 from "../assets/background/background-2560.webp";
 import styles from "./Background.module.css";
 
 export interface BackgroundLook {
-  /** 0 is grey, 1 is the original colours. */
+  /** 0 is gray, 1 is the original colors. */
   saturation: number;
   /** Blur radius in pixels. */
   blur: number;
   /** Strength of the plain layer that keeps text readable, 0 to 1. */
   veil: number;
-  /** Colour of that layer. Light grey unless set; white brightens the photo. */
+  /** Color of that layer. Light gray unless set; white brightens the photo. */
   veilColor?: "white";
 }
 

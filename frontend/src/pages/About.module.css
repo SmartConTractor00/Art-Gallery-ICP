@@ -17,7 +17,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  background: var(--light-grey);
+  background: var(--light-gray);
   font-size: 0.8rem;
 }
 
@@ -87,7 +87,7 @@
 }
 
 .missing {
-  color: var(--dark-grey);
+  color: var(--dark-gray);
 }
 
 .link {

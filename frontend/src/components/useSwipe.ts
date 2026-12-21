@@ -7,7 +7,7 @@ const START_DISTANCE = 10;
 interface SwipeOptions {
   enabled: boolean;
   onDrag: (distance: number) => void;
-  /** Speed is in pixels per millisecond. A cancelled swipe reports zeros. */
+  /** Speed is in pixels per millisecond. A canceled swipe reports zeros. */
   onRelease: (distance: number, speed: number) => void;
 }
 

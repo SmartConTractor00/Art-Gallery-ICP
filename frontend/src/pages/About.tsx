@@ -103,7 +103,7 @@ interface PhotoProps {
   size: "thumb" | "preview";
 }
 
-/** A journey photo that opens large, or a grey square while it is missing. */
+/** A journey photo that opens large, or a gray square while it is missing. */
 function Photo({ image, pieces, size }: PhotoProps) {
   const photo = getJourneyPhoto(findPiece(pieces, image.file), image, size);
   if (!photo) {

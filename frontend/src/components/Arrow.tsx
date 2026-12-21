@@ -1,4 +1,4 @@
-/** A thin arrow in the colour of the text around it. */
+/** A thin arrow in the color of the text around it. */
 export function Arrow({ direction }: { direction: "left" | "right" }) {
   return (
     <svg

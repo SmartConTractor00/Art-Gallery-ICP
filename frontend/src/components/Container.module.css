@@ -11,7 +11,7 @@
 }
 
 .dark {
-  background: var(--dark-grey);
+  background: var(--dark-gray);
   color: var(--white);
 }
 
