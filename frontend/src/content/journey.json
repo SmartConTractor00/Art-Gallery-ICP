@@ -2,9 +2,9 @@
   "chapters": [
     {
       "id": 1,
-      "period": "2020–2022",
+      "period": "2020-2022",
       "title": "Shoes",
-      "caption": null,
+      "caption": "I used to make custom leather shoes. Mostly Nike Air Force 1s. The inspiration came from Marko, a pretty famous artist on YouTube.",
       "images": [
         { "file": "J1-1", "alt": "" },
         { "file": "J1-2", "alt": "" },
@@ -14,9 +14,9 @@
     },
     {
       "id": 2,
-      "period": "2022–2023",
+      "period": "2022-2023",
       "title": "Funny characters",
-      "caption": null,
+      "caption": "This is how I filled boredom in high school. It was a good school, and I was a good student, but the classes were still too long.",
       "images": [
         { "file": "J2-1", "alt": "" },
         { "file": "J2-2", "alt": "" },
@@ -28,7 +28,7 @@
       "id": 3,
       "period": "2023",
       "title": "The first abstract face, and the others",
-      "caption": null,
+      "caption": "One day, I was working hard on a math problem when I suddenly realized the teacher had taken my phone. It's because I had left it on the table, and that was the rule. Furious as never before, I turned to the last page and drew a face. This time it was different though. It opened a new world to me. Then I made the others.",
       "feature": { "file": "J3-0", "alt": "" },
       "images": [
         { "file": "J3-1", "alt": "" },
@@ -39,9 +39,9 @@
     },
     {
       "id": 4,
-      "period": "2023–2025",
+      "period": "2023-2025",
       "title": "Remakes & prints",
-      "caption": null,
+      "caption": "The sketches needed more life to them. I remade the lines and then colored them in. First with Paint.net, then with GIMP. The experimentation never ended.",
       "images": [
         { "file": "J4-1", "alt": "" },
         { "file": "J4-2", "alt": "" },
@@ -53,7 +53,7 @@
       "id": 5,
       "period": "2026",
       "title": "Beginnings",
-      "caption": null,
+      "caption": "This time I decided to establish some rules. Only black on white. Only pale colors, if any. Only squares. 100 pieces. It was a marathon to 100.",
       "images": [
         { "file": "J5-1", "alt": "" },
         { "file": "J5-2", "alt": "" },

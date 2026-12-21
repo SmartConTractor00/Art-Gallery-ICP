@@ -56,8 +56,9 @@
    after the navbar, the box and its text. */
 @media (min-width: 48rem) {
   .layout {
+    --gap: clamp(1.5rem, 4vw, 3.5rem);
     --photos: min(100svh - var(--nav-height) - 9rem, 60%);
-    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    column-gap: var(--gap);
     grid-template-rows: auto 1fr;
   }
 
@@ -71,13 +72,17 @@
     grid-template-areas: "images heading" "images text";
   }
 
-  /* The first sketch large, the others in a grid of the same height. */
+  /* The first sketch large, the others in a grid of the same height, and
+     the text in a narrower column beside them. */
   .withFeature {
-    --photos: min(100svh - var(--nav-height) - 13rem, 50% - 0.25rem);
+    --side: min(100svh - var(--nav-height) - 9rem, (100% - 15rem - var(--gap)) / 2 - 0.25rem);
+    --photos: calc(2 * var(--side) + 0.5rem);
   }
 
   .withFeature .images {
-    grid-template-columns: repeat(2, var(--photos));
+    grid-template-columns: 1fr 1fr;
+    /* A long text must not pull the photos apart. */
+    align-self: start;
   }
 }
 

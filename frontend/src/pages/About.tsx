@@ -6,6 +6,7 @@ import { PageLayout } from "../components/PageLayout.tsx";
 import {
   chapters,
   findPiece,
+  getChapterTitle,
   getJourneyPhoto,
   JOURNEY_MANIFEST,
 } from "../content/journey.ts";
@@ -46,21 +47,21 @@ export function About() {
 interface ChapterBoxProps {
   chapter: Chapter;
   pieces?: Piece[];
-  /** Chapters without a large photo have their text beside the grid. */
+  /** The text stands beside the photos, on alternating sides. */
   textSide: "left" | "right";
 }
 
 /** One chapter, small enough to be seen whole on one screen. */
 function ChapterBox({ chapter, pieces, textSide }: ChapterBoxProps) {
-  const { id, period, title, caption, feature, images, link } = chapter;
-  const layout = feature ? styles.withFeature : styles[textSide];
+  const { id, caption, feature, images, link } = chapter;
+  const layout = `${styles[textSide]} ${feature ? styles.withFeature : ""}`;
 
   return (
     <div className={styles.chapter}>
       <Container tone="light" framed>
         <div className={`${styles.layout} ${layout}`}>
           <h2 className={styles.heading}>
-            {period} — {title}
+            {getChapterTitle(chapter)}
           </h2>
           <div className={styles.images}>
             {feature && (

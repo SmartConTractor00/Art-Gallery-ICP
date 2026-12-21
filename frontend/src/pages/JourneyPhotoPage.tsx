@@ -4,6 +4,7 @@ import type { Neighbour } from "../components/ImageViewer.tsx";
 import {
   findJourneyImage,
   findPiece,
+  getChapterTitle,
   getJourneyPhoto,
   getNeighbourJourneyImage,
   JOURNEY_MANIFEST,
@@ -35,14 +36,14 @@ export function JourneyPhotoPage() {
 
   return (
     <ImageViewer
-      title={`${chapter.period} — ${chapter.title}`}
+      title={getChapterTitle(chapter)}
       image={photo}
       parentPath="/about"
       previous={toNeighbour(getNeighbourJourneyImage(file, -1))}
       next={toNeighbour(getNeighbourJourneyImage(file, 1))}
     >
       <h1 className="visually-hidden">
-        {found.image.alt || `Photo ${file}`}, {chapter.period} — {chapter.title}
+        {found.image.alt || `Photo ${file}`}, {getChapterTitle(chapter)}
       </h1>
     </ImageViewer>
   );

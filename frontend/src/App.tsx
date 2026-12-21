@@ -11,6 +11,7 @@ import { defaultBackground, findPageIndex, sitePages } from "./pages.ts";
 import {
   ARTWORK_ROUTE,
   getNeighbourViewerPath,
+  getParentPath,
   getPlace,
   isViewerPath,
   JOURNEY_PHOTO_ROUTE,
@@ -30,6 +31,8 @@ function getNeighbour(pathname: string, step: 1 | -1) {
 }
 
 function staysInPlace(from: string, to: string) {
+  // Going back from a photo to About slides, like leaving a collection.
+  if (to === "/about" && getParentPath(from) === to) return false;
   const place = getPlace(from);
   return place !== undefined && place === getPlace(to);
 }

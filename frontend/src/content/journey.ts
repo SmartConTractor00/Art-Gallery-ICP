@@ -28,6 +28,11 @@ export interface Chapter {
 
 export const chapters: Chapter[] = data.chapters;
 
+/** The chapter's heading: "2020-2022: Shoes". */
+export function getChapterTitle({ period, title }: Chapter) {
+  return `${period}: ${title}`;
+}
+
 /** All photos of a chapter in their order, the large one first. */
 export function getChapterImages(chapter: Chapter) {
   return chapter.feature ? [chapter.feature, ...chapter.images] : chapter.images;
