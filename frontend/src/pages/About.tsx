@@ -25,11 +25,11 @@ export function About() {
     <PageLayout title="About">
       <Container tone="light" framed>
         <h1>About</h1>
-        {/* A first draft, to be rewritten by the artist. */}
         <p className={styles.intro}>
-          I have been making some kind of art all my life: drawing, painting,
-          playing guitar, cutting my friends' hair, painting shoes. The
-          abstract faces came slowly, and much later. This is the way there.
+          There is always more art to be made. I've made some kind of art
+          since I was a child: drawing, painting, playing music, giving
+          haircuts, customizing shoes. But it all fell into place when it
+          became abstract. This is the way there.
         </p>
       </Container>
       {chapters.map((chapter, index) => (
