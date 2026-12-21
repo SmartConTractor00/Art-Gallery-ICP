@@ -15,10 +15,3 @@ export const journal: Entry[] = [
   { id: "journal-2", title: "[Journal post 2]", date: "[Date]", text },
   { id: "journal-3", title: "[Journal post 3]", date: "[Date]", text },
 ];
-
-export const provenance: Entry[] = [
-  { id: "ownership", title: "Ownership", text },
-  { id: "authenticity", title: "Authenticity", text },
-  { id: "nft-ownership", title: "NFT ownership", text },
-  { id: "policies", title: "Policies", text },
-];

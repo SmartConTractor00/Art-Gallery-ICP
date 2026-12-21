@@ -1,17 +1,41 @@
 import { Container } from "../components/Container.tsx";
 import { PageLayout } from "../components/PageLayout.tsx";
-import { provenance } from "../content/placeholders.ts";
+import { provenanceSections } from "../content/provenance.ts";
+import type { ProvenanceSection } from "../content/provenance.ts";
+import styles from "./Provenance.module.css";
 
 export function Provenance() {
   return (
     <PageLayout title="Provenance">
       <h1>Provenance</h1>
-      {provenance.map((section) => (
+      {provenanceSections.map((section) => (
         <Container key={section.id} tone="dark">
           <h2>{section.title}</h2>
-          <p>{section.text}</p>
+          <SectionText section={section} />
         </Container>
       ))}
     </PageLayout>
+  );
+}
+
+/** The artist's text, or an outline of what it will cover. */
+function SectionText({ section }: { section: ProvenanceSection }) {
+  if (section.text) {
+    return section.text.split(/\n\s*\n/).map((paragraph) => (
+      <p key={paragraph} className={styles.text}>
+        {paragraph}
+      </p>
+    ));
+  }
+
+  return (
+    <div className={styles.text}>
+      <p>[Text to come. This part will cover:]</p>
+      <ul className={styles.topics}>
+        {section.topics.map((topic) => (
+          <li key={topic}>{topic}</li>
+        ))}
+      </ul>
+    </div>
   );
 }

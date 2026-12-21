@@ -1,0 +1,45 @@
+{
+  "sections": [
+    {
+      "id": "ownership",
+      "title": "Ownership",
+      "text": null,
+      "topics": [
+        "What stays with the artist: the copyright and the original files.",
+        "Under German law, copyright stays with the creator. Only usage rights can be granted."
+      ]
+    },
+    {
+      "id": "authenticity",
+      "title": "Authenticity",
+      "text": null,
+      "topics": [
+        "The contract address (after minting).",
+        "A link from each artwork to its token on a block explorer (after minting).",
+        "The file checksums (SHA-256), so anyone can confirm that a file is the original."
+      ]
+    },
+    {
+      "id": "nft-ownership",
+      "title": "NFT Ownership",
+      "text": null,
+      "topics": [
+        "Display the work privately: at home, on screens, in your own digital gallery.",
+        "Share it online, non-commercially, with credit to the artist.",
+        "Resell the token.",
+        "Commercial use only by separate written agreement with the artist."
+      ]
+    },
+    {
+      "id": "policies",
+      "title": "Policies",
+      "text": null,
+      "topics": [
+        "Where the works are officially sold: OpenSea only, for now.",
+        "A 5% royalty on resales, which marketplaces honor voluntarily.",
+        "What happens to the files if gundars.xyz or a marketplace goes offline.",
+        "Prints: planned for future collections. Beginnings has no prints."
+      ]
+    }
+  ]
+}

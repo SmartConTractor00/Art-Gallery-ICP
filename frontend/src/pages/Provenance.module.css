@@ -1,0 +1,14 @@
+/* Lines short enough to read a long text comfortably. */
+.text {
+  max-width: 65ch;
+  line-height: 1.6;
+}
+
+.topics {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.topics li + li {
+  margin-top: 0.25rem;
+}
