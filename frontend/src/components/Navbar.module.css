@@ -97,7 +97,8 @@
 }
 
 @media (hover: hover) {
-  .navbar:hover {
+  .navbar:hover,
+  .navbar[data-hover] {
     height: calc(var(--nav-height) + 1.25rem);
   }
 }
@@ -130,7 +131,8 @@
 /* Phones held upright: a bar with a button, and the links as a sliding menu. */
 @media (max-width: 40rem) and (orientation: portrait) and (pointer: coarse) {
   .navbar,
-  .navbar:hover {
+  .navbar:hover,
+  .navbar[data-hover] {
     height: var(--nav-height);
     border-width: var(--nav-border);
   }

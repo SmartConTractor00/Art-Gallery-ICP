@@ -18,7 +18,8 @@
 }
 
 @media (hover: hover) {
-  .corners:hover::after {
+  .corners:hover::after,
+  .corners[data-hover]::after {
     visibility: visible;
   }
 }

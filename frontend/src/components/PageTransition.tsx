@@ -102,6 +102,13 @@ export function PageTransition({
   useLayoutEffect(() => {
     if (!morphs) return;
     let isOutdated = false;
+    // While the animation runs, the browser takes the pointer off the page.
+    // What was under it keeps its hover look, so the navbar does not shrink
+    // and grow again.
+    const hovered = [...document.querySelectorAll(":hover")];
+    hovered.forEach((element) => element.setAttribute("data-hover", ""));
+    const forgetHover = () =>
+      hovered.forEach((element) => element.removeAttribute("data-hover"));
     const transition = document.startViewTransition(() => {
       if (isOutdated) return;
       flushSync(() =>
@@ -113,6 +120,7 @@ export function PageTransition({
     });
     // The next page change can cut the animation short.
     transition.ready.catch(() => {});
+    transition.finished.then(forgetHover, forgetHover);
     return () => {
       isOutdated = true;
     };
