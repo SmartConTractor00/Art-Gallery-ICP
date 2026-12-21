@@ -34,6 +34,21 @@
   box-shadow: none;
 }
 
+/* Under a video in the large view. */
+.playButton {
+  position: relative;
+  --corners-inset: -0.1rem -0.6rem;
+  --corner-size: 7px;
+  justify-self: start;
+  margin: 0.75rem 0 0 0.6rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .message {
   padding: 1rem;
   text-align: center;

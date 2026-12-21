@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { ShownImage } from "../content/types.ts";
 import { loadedImages } from "../loadedImages.ts";
+import corners from "./corners.module.css";
 import styles from "./Artwork.module.css";
 
 // IPFS gateways sometimes refuse a file that they deliver a moment later.
@@ -12,7 +13,7 @@ interface ArtworkProps {
   image?: ShownImage;
   /** The width of the image on the page, for choosing from srcSet. */
   sizes?: string;
-  /** A video can be started by hand when the visitor wants no motion. */
+  /** A video gets a button to pause and resume it. */
   playable?: boolean;
 }
 
@@ -23,6 +24,10 @@ export function Artwork({ image, sizes, playable }: ArtworkProps) {
   );
   const [attempt, setAttempt] = useState(0);
   const retryDelay = RETRY_DELAYS[attempt];
+  // Visitors who want no motion see a still until they press Play.
+  const [isPaused, setIsPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 
   useEffect(() => {
     if (status !== "failed" || retryDelay === undefined) return;
@@ -46,7 +51,7 @@ export function Artwork({ image, sizes, playable }: ArtworkProps) {
     backgroundImage: backdrop && `url("${backdrop}")`,
   };
 
-  return (
+  const frame = (
     <div className={frameClass} style={style}>
       {video && status !== "failed" && (
         <LoopingVideo
@@ -54,7 +59,7 @@ export function Artwork({ image, sizes, playable }: ArtworkProps) {
           src={video}
           poster={src}
           alt={alt}
-          playable={playable}
+          isPaused={isPaused}
           onError={() => setStatus("failed")}
         />
       )}
@@ -84,6 +89,20 @@ export function Artwork({ image, sizes, playable }: ArtworkProps) {
       )}
     </div>
   );
+
+  if (!video || !playable || status === "failed") return frame;
+  return (
+    <>
+      {frame}
+      <button
+        type="button"
+        className={`${styles.playButton} ${corners.corners}`}
+        onClick={() => setIsPaused(!isPaused)}
+      >
+        {isPaused ? "Play" : "Pause"}
+      </button>
+    </>
+  );
 }
 
 interface LoopingVideoProps {
@@ -91,23 +110,24 @@ interface LoopingVideoProps {
   /** The still frame, shown until the video plays. */
   poster?: string;
   alt: string;
-  playable?: boolean;
+  isPaused: boolean;
   onError: () => void;
 }
 
 /**
  * A silent video that loops while it is in view, and loads only when it comes
- * near. Visitors who want no motion see its still frame instead.
+ * near. While paused, it stays where it stopped.
  */
-function LoopingVideo({ src, poster, alt, playable, onError }: LoopingVideoProps) {
+function LoopingVideo({ src, poster, alt, isPaused, onError }: LoopingVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [wantsStill] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || wantsStill) return;
+    if (!video) return;
+    if (isPaused) {
+      video.pause();
+      return;
+    }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         // Browsers may refuse to play, for example to save power.
@@ -118,7 +138,7 @@ function LoopingVideo({ src, poster, alt, playable, onError }: LoopingVideoProps
     });
     observer.observe(video);
     return () => observer.disconnect();
-  }, [wantsStill]);
+  }, [isPaused]);
 
   return (
     <video
@@ -131,7 +151,6 @@ function LoopingVideo({ src, poster, alt, playable, onError }: LoopingVideoProps
       loop
       playsInline
       preload="none"
-      controls={wantsStill && playable}
       onError={onError}
     />
   );
