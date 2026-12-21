@@ -1,0 +1,22 @@
+/* Like an artwork's information: a little to the right below on phones, */
+.caption {
+  max-width: 28rem;
+  margin-left: 18%;
+  line-height: 1.5;
+  view-transition-name: artwork-information;
+}
+
+/* and on the right of the experiment, starting lower than its top. */
+@media (min-width: 48rem) {
+  .caption {
+    margin-left: 0;
+    padding-top: min(16svh, 9rem);
+  }
+}
+
+/* Phones held sideways. */
+@media (min-width: 48rem) and (max-height: 30rem) {
+  .caption {
+    padding-top: 0;
+  }
+}

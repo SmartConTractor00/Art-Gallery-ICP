@@ -79,7 +79,7 @@ export function ImageViewer({
             className={styles.image}
             style={{ "--ratio": width / height } as CSSProperties}
           >
-            <Artwork key={image?.name} image={image} />
+            <Artwork key={image?.name} image={image} playable />
           </div>
           {children}
         </div>

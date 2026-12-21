@@ -5,11 +5,13 @@ import { Navbar } from "./components/Navbar.tsx";
 import { PageTransition } from "./components/PageTransition.tsx";
 import { ArtworkPage } from "./pages/ArtworkPage.tsx";
 import { CollectionPage } from "./pages/CollectionPage.tsx";
+import { ExperimentPage } from "./pages/ExperimentPage.tsx";
 import { JourneyPhotoPage } from "./pages/JourneyPhotoPage.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { defaultBackground, findPageIndex, sitePages } from "./pages.ts";
 import {
   ARTWORK_ROUTE,
+  EXPERIMENT_ROUTE,
   getNeighbourViewerPath,
   getParentPath,
   getPlace,
@@ -31,8 +33,12 @@ function getNeighbour(pathname: string, step: 1 | -1) {
 }
 
 function staysInPlace(from: string, to: string) {
-  // Going back from a photo to About slides, like leaving a collection.
-  if (to === "/about" && getParentPath(from) === to) return false;
+  // Going back from a photo to About, or from a post to Experimental, slides
+  // like leaving a collection.
+  const parent = getParentPath(from);
+  if (to === parent && (to === "/about" || to === "/experimental")) {
+    return false;
+  }
   const place = getPlace(from);
   return place !== undefined && place === getPlace(to);
 }
@@ -58,6 +64,7 @@ function App() {
               ))}
               <Route path="/collections/:id" element={<CollectionPage />} />
               <Route path={ARTWORK_ROUTE} element={<ArtworkPage />} />
+              <Route path={EXPERIMENT_ROUTE} element={<ExperimentPage />} />
               <Route
                 path={JOURNEY_PHOTO_ROUTE}
                 element={<JourneyPhotoPage />}

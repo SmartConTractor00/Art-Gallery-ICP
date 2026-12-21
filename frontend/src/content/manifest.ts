@@ -16,10 +16,14 @@ export interface Piece {
   /** Both are empty until the artist fills them in. */
   year?: string;
   description?: string;
+  /** Whether the image has see-through parts. */
+  transparent?: boolean;
   variants: {
     full?: Variant;
     preview: Variant;
     thumb?: Variant;
+    /** A short silent video. Preview and thumb are then its still frames. */
+    video?: Variant;
   };
 }
 

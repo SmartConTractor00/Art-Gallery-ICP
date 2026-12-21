@@ -3,13 +3,6 @@ import type { Entry } from "./types.ts";
 // Everything in this file is a placeholder, not real content.
 const text = "[Placeholder text]";
 
-export const experiments: Entry[] = [
-  { id: "experiment-1", title: "[Experiment 1]", text },
-  { id: "experiment-2", title: "[Experiment 2]", text },
-  { id: "experiment-3", title: "[Experiment 3]", text },
-  { id: "experiment-4", title: "[Experiment 4]", text },
-];
-
 export const journal: Entry[] = [
   { id: "journal-1", title: "[Journal post 1]", date: "[Date]", text },
   { id: "journal-2", title: "[Journal post 2]", date: "[Date]", text },

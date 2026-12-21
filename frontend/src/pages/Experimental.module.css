@@ -1,0 +1,21 @@
+/* Three squares in a row on every screen, like a feed of pictures. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.25rem, 1.5vw, var(--gap));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post {
+  display: block;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--light-gray);
+  font-size: 0.8rem;
+}

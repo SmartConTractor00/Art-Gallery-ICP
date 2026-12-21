@@ -29,6 +29,10 @@ export interface ShownImage {
   name: string;
   /** A smaller version that is shown until the image arrives. */
   backdrop?: string;
+  /** A silent video that loops in place of the image, which becomes its still. */
+  video?: string;
+  /** See-through parts stay see-through: no backdrop and no shadow. */
+  transparent?: boolean;
 }
 
 export interface Collection {

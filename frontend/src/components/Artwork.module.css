@@ -1,8 +1,13 @@
 .frame {
   view-transition-class: artwork;
   display: grid;
+  /* One cell exactly the size of the frame: its shape comes from the width
+     alone, never from the image inside. */
+  grid-template: 100% / 100%;
   place-items: center;
   aspect-ratio: 1;
+  min-height: 0;
+  overflow: hidden;
   background: color-mix(in srgb, var(--light-gray) 35%, var(--white));
   background-size: cover;
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
@@ -21,6 +26,12 @@
 
 .loaded {
   opacity: 1;
+}
+
+/* See-through parts show the page behind them. */
+.transparent {
+  background: none;
+  box-shadow: none;
 }
 
 .message {
