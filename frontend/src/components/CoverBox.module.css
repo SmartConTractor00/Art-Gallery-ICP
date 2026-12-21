@@ -12,20 +12,24 @@
 
 .cover {
   position: absolute;
-  /* Larger than the box, so blurred edges stay outside it. */
-  inset: -0.75rem;
+  inset: 0;
   z-index: -1;
+}
+
+/* Larger than the box, so blurred edges stay outside it. */
+.blurred {
+  inset: -0.75rem;
 }
 
 /* Devices without hover always show the sharp image. */
 @media (hover: hover) {
-  .cover {
+  .blurred {
     filter: blur(3px);
     transition: filter 250ms ease-out;
   }
 
-  .box:hover .cover,
-  .box:focus-within .cover {
+  .box:hover .blurred,
+  .box:focus-within .blurred {
     filter: blur(0);
   }
 }

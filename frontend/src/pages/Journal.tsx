@@ -1,17 +1,14 @@
-import { ImageContainer } from "../components/Container.tsx";
+import { CoverBox } from "../components/CoverBox.tsx";
 import { PageLayout } from "../components/PageLayout.tsx";
 import { journal } from "../content/placeholders.ts";
 
 export function Journal() {
   return (
-    <PageLayout title="Journal">
+    <PageLayout title="Journal" wide>
       <h1>Journal</h1>
-      {journal.map((post) => (
-        <ImageContainer key={post.id} image={post.image}>
-          <h2>{post.title}</h2>
-          <p>{post.date}</p>
-          <p>{post.text}</p>
-        </ImageContainer>
+      {/* The posts open once their pages exist. */}
+      {journal.map(({ id, title, date, image }) => (
+        <CoverBox key={id} title={title} date={date ?? "[Date]"} cover={image} />
       ))}
     </PageLayout>
   );
