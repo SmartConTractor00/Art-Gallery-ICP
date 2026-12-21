@@ -11,3 +11,6 @@ export interface ProvenanceSection {
 }
 
 export const provenanceSections: ProvenanceSection[] = data.sections;
+
+/** When the texts last changed, as "2027-01-20". Null until they are written. */
+export const provenanceUpdated: string | null = data.updated;

@@ -1,3 +1,9 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 /* Lines short enough to read a long text comfortably. */
 .text {
   max-width: 65ch;
