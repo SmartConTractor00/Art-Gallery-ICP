@@ -1,15 +1,35 @@
 import { CoverBox } from "../components/CoverBox.tsx";
 import { PageLayout } from "../components/PageLayout.tsx";
-import { journal } from "../content/placeholders.ts";
+import {
+  getPostCover,
+  getPostManifest,
+  getPostSlug,
+  journalPosts,
+} from "../content/journal.ts";
+import type { JournalPost } from "../content/journal.ts";
+import { useManifest } from "../content/manifest.ts";
+import { getJournalPostPath } from "../paths.ts";
 
 export function Journal() {
   return (
     <PageLayout title="Journal" wide>
       <h1>Journal</h1>
-      {/* The posts open once their pages exist. */}
-      {journal.map(({ id, title, date, image }) => (
-        <CoverBox key={id} title={title} date={date ?? "[Date]"} cover={image} />
+      {journalPosts.map((post) => (
+        <PostBox key={getPostSlug(post)} post={post} />
       ))}
     </PageLayout>
+  );
+}
+
+/** A post on the overview. The whole box opens the post. */
+function PostBox({ post }: { post: JournalPost }) {
+  const { pieces } = useManifest(getPostManifest(post));
+  return (
+    <CoverBox
+      title={post.title}
+      date={post.date}
+      cover={getPostCover(post, pieces)}
+      to={getJournalPostPath(post)}
+    />
   );
 }

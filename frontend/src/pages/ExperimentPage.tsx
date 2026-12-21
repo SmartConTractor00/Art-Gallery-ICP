@@ -4,13 +4,12 @@ import type { Neighbour } from "../components/ImageViewer.tsx";
 import {
   EXPERIMENTS_MANIFEST,
   findExperiment,
-  findExperimentPiece,
   getExperimentMedia,
   getExperimentNumber,
   getNeighbourExperiment,
 } from "../content/experiments.ts";
 import type { Experiment } from "../content/experiments.ts";
-import { useManifest } from "../content/manifest.ts";
+import { findPieceByFile, useManifest } from "../content/manifest.ts";
 import { getExperimentPath } from "../paths.ts";
 import { NotFound } from "./NotFound.tsx";
 import styles from "./ExperimentPage.module.css";
@@ -22,7 +21,7 @@ export function ExperimentPage() {
   const { pieces, hasFailed } = useManifest(EXPERIMENTS_MANIFEST);
   const media =
     post &&
-    getExperimentMedia(findExperimentPiece(pieces, post.file), post, "preview");
+    getExperimentMedia(findPieceByFile(pieces, post.file), post, "preview");
 
   // Only posts with a file have a page.
   if (!post || hasFailed || (pieces && !media)) return <NotFound />;
@@ -34,7 +33,7 @@ export function ExperimentPage() {
       path: getExperimentPath(item),
       label: label(item),
       src: getExperimentMedia(
-        findExperimentPiece(pieces, item.file),
+        findPieceByFile(pieces, item.file),
         item,
         "preview"
       )?.src,

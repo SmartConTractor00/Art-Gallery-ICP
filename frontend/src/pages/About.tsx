@@ -5,14 +5,13 @@ import { Container } from "../components/Container.tsx";
 import { PageLayout } from "../components/PageLayout.tsx";
 import {
   chapters,
-  findPiece,
   getChapterTitle,
   getJourneyPhoto,
   JOURNEY_MANIFEST,
 } from "../content/journey.ts";
 import type { Chapter, JourneyImage } from "../content/journey.ts";
 import type { Piece } from "../content/manifest.ts";
-import { useManifest } from "../content/manifest.ts";
+import { findPieceByFile, useManifest } from "../content/manifest.ts";
 import { getJourneyPhotoPath } from "../paths.ts";
 import { fromParent } from "../useGoBack.ts";
 import styles from "./About.module.css";
@@ -105,7 +104,7 @@ interface PhotoProps {
 
 /** A journey photo that opens large, or a gray square while it is missing. */
 function Photo({ image, pieces, size }: PhotoProps) {
-  const photo = getJourneyPhoto(findPiece(pieces, image.file), image, size);
+  const photo = getJourneyPhoto(findPieceByFile(pieces, image.file), image, size);
   if (!photo) {
     return <div className={styles.placeholder}>{image.file}</div>;
   }

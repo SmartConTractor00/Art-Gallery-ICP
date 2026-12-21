@@ -34,6 +34,10 @@
   box-shadow: none;
 }
 
+.flat {
+  box-shadow: none;
+}
+
 /* Under a video in the large view. */
 .playButton {
   position: relative;

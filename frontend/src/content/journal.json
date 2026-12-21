@@ -1,0 +1,124 @@
+{
+  "posts": [
+    {
+      "title": "[Journal post 3]",
+      "date": "[Date]",
+      "text": [
+        "[Text to come]"
+      ],
+      "cover": null,
+      "photos": [
+        {
+          "file": "1",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "2",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "3",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "4",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "5",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "6",
+          "alt": "",
+          "caption": null
+        }
+      ]
+    },
+    {
+      "title": "[Journal post 2]",
+      "date": "[Date]",
+      "text": [
+        "[Text to come]"
+      ],
+      "cover": null,
+      "photos": [
+        {
+          "file": "1",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "2",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "3",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "4",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "5",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "6",
+          "alt": "",
+          "caption": null
+        }
+      ]
+    },
+    {
+      "title": "[Journal post 1]",
+      "date": "[Date]",
+      "text": [
+        "[Text to come]"
+      ],
+      "cover": null,
+      "photos": [
+        {
+          "file": "1",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "2",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "3",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "4",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "5",
+          "alt": "",
+          "caption": null
+        },
+        {
+          "file": "6",
+          "alt": "",
+          "caption": null
+        }
+      ]
+    }
+  ]
+}

@@ -15,10 +15,12 @@ interface ArtworkProps {
   sizes?: string;
   /** A video gets a button to pause and resume it. */
   playable?: boolean;
+  /** No shadow, for images that touch each other. */
+  flat?: boolean;
 }
 
 /** An image from IPFS in its own proportions, sharp corners and all. */
-export function Artwork({ image, sizes, playable }: ArtworkProps) {
+export function Artwork({ image, sizes, playable, flat }: ArtworkProps) {
   const [status, setStatus] = useState<"loading" | "loaded" | "failed">(
     image?.src && loadedImages.has(image.src) ? "loaded" : "loading"
   );
@@ -41,9 +43,10 @@ export function Artwork({ image, sizes, playable }: ArtworkProps) {
   if (!image) return <div className={styles.frame} />;
 
   const { src, srcSet, width, height, alt, name, backdrop, video } = image;
-  const frameClass = image.transparent
-    ? `${styles.frame} ${styles.transparent}`
-    : styles.frame;
+  const frameClasses = [styles.frame];
+  if (image.transparent) frameClasses.push(styles.transparent);
+  if (flat) frameClasses.push(styles.flat);
+  const frameClass = frameClasses.join(" ");
   const style: CSSProperties = {
     aspectRatio: `${width} / ${height}`,
     // The same image on the next page grows or shrinks from this place.

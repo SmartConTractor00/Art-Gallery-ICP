@@ -1,7 +1,6 @@
 import data from "./journey.json";
-import { getLoadedManifest, getUrl } from "./manifest.ts";
+import { findPieceByFile, getLoadedManifest, getPhoto } from "./manifest.ts";
 import type { Piece } from "./manifest.ts";
-import type { ShownImage } from "./types.ts";
 
 // The chapters of the journey on About. The texts and the order of the photos
 // live in journey.json; the photos themselves come from the journey manifest.
@@ -45,34 +44,14 @@ export function findJourneyImage(file: string) {
   }
 }
 
-export function findPiece(pieces: Piece[] | undefined, file: string) {
-  return pieces?.find((piece) => piece.file === file);
-}
-
 /** A journey photo as it is shown, or undefined while there is no file. */
 export function getJourneyPhoto(
   piece: Piece | undefined,
   image: JourneyImage,
   size: "thumb" | "preview"
-): ShownImage | undefined {
-  const { preview, thumb } = piece?.variants ?? {};
-  const url = (variant: typeof preview) => getUrl(variant, JOURNEY_MANIFEST);
-  if (!url(preview) || !preview) return;
-  const small = url(thumb) && thumb ? thumb : preview;
-  const variant = size === "thumb" ? small : preview;
-  return {
-    src: url(variant),
-    // Wide windows get the larger version, so the grid stays sharp.
-    srcSet:
-      size === "thumb"
-        ? `${url(small)} ${small.width}w, ${url(preview)} ${preview.width}w`
-        : undefined,
-    width: variant.width,
-    height: variant.height,
-    alt: image.alt,
-    name: `photo-${image.file}`,
-    backdrop: size === "preview" ? url(small) : undefined,
-  };
+) {
+  const name = `photo-${image.file}`;
+  return getPhoto(piece, JOURNEY_MANIFEST, size, image.alt, name);
 }
 
 /** The photo some steps away in the same chapter, among those shown. */
@@ -81,7 +60,7 @@ export function getNeighbourJourneyImage(file: string, step: number) {
   const pieces = getLoadedManifest(JOURNEY_MANIFEST);
   if (!chapter || !pieces) return;
   const shown = getChapterImages(chapter).filter((image) =>
-    getJourneyPhoto(findPiece(pieces, image.file), image, "preview")
+    getJourneyPhoto(findPieceByFile(pieces, image.file), image, "preview")
   );
   const index = shown.findIndex((image) => image.file === file);
   return index === -1 ? undefined : shown[index + step];

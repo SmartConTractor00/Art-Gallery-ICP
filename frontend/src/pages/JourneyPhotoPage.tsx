@@ -3,14 +3,13 @@ import { ImageViewer } from "../components/ImageViewer.tsx";
 import type { Neighbour } from "../components/ImageViewer.tsx";
 import {
   findJourneyImage,
-  findPiece,
   getChapterTitle,
   getJourneyPhoto,
   getNeighbourJourneyImage,
   JOURNEY_MANIFEST,
 } from "../content/journey.ts";
 import type { JourneyImage } from "../content/journey.ts";
-import { useManifest } from "../content/manifest.ts";
+import { findPieceByFile, useManifest } from "../content/manifest.ts";
 import { getJourneyPhotoPath } from "../paths.ts";
 import { NotFound } from "./NotFound.tsx";
 
@@ -19,7 +18,7 @@ export function JourneyPhotoPage() {
   const { file = "" } = useParams();
   const found = findJourneyImage(file);
   const { pieces, hasFailed } = useManifest(JOURNEY_MANIFEST);
-  const piece = findPiece(pieces, file);
+  const piece = findPieceByFile(pieces, file);
   const photo = found && getJourneyPhoto(piece, found.image, "preview");
 
   // Only photos with a file have a page.
@@ -30,7 +29,7 @@ export function JourneyPhotoPage() {
     image && {
       path: getJourneyPhotoPath(image.file),
       label: image.alt || `Photo ${image.file}`,
-      src: getJourneyPhoto(findPiece(pieces, image.file), image, "preview")
+      src: getJourneyPhoto(findPieceByFile(pieces, image.file), image, "preview")
         ?.src,
     };
 

@@ -6,6 +6,14 @@ import {
   getNeighbourExperiment,
 } from "./content/experiments.ts";
 import type { Experiment } from "./content/experiments.ts";
+import {
+  findPost,
+  findPostPhoto,
+  getNeighbourPostPhoto,
+  getPhotoNumber,
+  getPostSlug,
+} from "./content/journal.ts";
+import type { JournalPhoto, JournalPost } from "./content/journal.ts";
 import { findJourneyImage, getNeighbourJourneyImage } from "./content/journey.ts";
 import {
   findPieceByNumber,
@@ -19,6 +27,8 @@ import type { Piece } from "./content/manifest.ts";
 export const ARTWORK_ROUTE = "/collections/:id/:number";
 export const JOURNEY_PHOTO_ROUTE = "/about/:file";
 export const EXPERIMENT_ROUTE = "/experimental/:number";
+export const JOURNAL_POST_ROUTE = "/journal/:slug";
+export const JOURNAL_PHOTO_ROUTE = "/journal/:slug/:number";
 
 /** "/collections/beginnings/42" */
 export function getArtworkPath(collectionId: string, piece: Piece) {
@@ -32,6 +42,28 @@ export function getJourneyPhotoPath(file: string) {
 /** "/experimental/12" */
 export function getExperimentPath(post: Experiment) {
   return `/experimental/${getExperimentNumber(post)}`;
+}
+
+/** "/journal/first-steps" */
+export function getJournalPostPath(post: JournalPost) {
+  return `/journal/${getPostSlug(post)}`;
+}
+
+/** "/journal/first-steps/3" */
+export function getJournalPhotoPath(post: JournalPost, photo: JournalPhoto) {
+  return `${getJournalPostPath(post)}/${getPhotoNumber(photo)}`;
+}
+
+/** The post that a path belongs to, and the photo when it shows one. */
+function findJournalPath(pathname: string) {
+  const photoMatch = matchPath(JOURNAL_PHOTO_ROUTE, pathname);
+  const slug =
+    photoMatch?.params.slug ?? matchPath(JOURNAL_POST_ROUTE, pathname)?.params.slug;
+  const post = findPost(slug ?? "");
+  if (!post) return;
+  const number = photoMatch?.params.number;
+  if (number === undefined) return { post };
+  return findPostPhoto(post, number) ? { post, number } : undefined;
 }
 
 function getExperimentPathNumber(pathname: string) {
@@ -54,6 +86,10 @@ function getJourneyFile(pathname: string) {
 export function getParentPath(pathname: string) {
   if (getJourneyFile(pathname)) return "/about";
   if (getExperimentPathNumber(pathname)) return "/experimental";
+  const journal = findJournalPath(pathname);
+  if (journal) {
+    return journal.number ? getJournalPostPath(journal.post) : "/journal";
+  }
   const collection = findCollectionByPath(pathname);
   if (!collection) return;
   return matchPath(ARTWORK_ROUTE, pathname)
@@ -63,14 +99,16 @@ export function getParentPath(pathname: string) {
 
 /**
  * Pages of the same place change into each other instead of sliding: a
- * collection with its artworks, About with its photos, and Experimental with
- * its posts.
+ * collection with its artworks, About with its photos, Experimental with its
+ * posts, and a journal post with its photos.
  */
 export function getPlace(pathname: string) {
   if (pathname === "/about" || getJourneyFile(pathname)) return "about";
   if (pathname === "/experimental" || getExperimentPathNumber(pathname)) {
     return "experimental";
   }
+  const journal = findJournalPath(pathname);
+  if (journal) return `journal/${getPostSlug(journal.post)}`;
   return findCollectionByPath(pathname)?.id;
 }
 
@@ -89,6 +127,7 @@ export function isViewerPath(pathname: string) {
   return (
     getJourneyFile(pathname) !== undefined ||
     getExperimentPathNumber(pathname) !== undefined ||
+    findJournalPath(pathname)?.number !== undefined ||
     matchPath(ARTWORK_ROUTE, pathname) !== null
   );
 }
@@ -104,6 +143,11 @@ export function getNeighbourViewerPath(pathname: string, step: 1 | -1) {
   if (number) {
     const post = getNeighbourExperiment(number, step);
     return post && getExperimentPath(post);
+  }
+  const journal = findJournalPath(pathname);
+  if (journal?.number) {
+    const photo = getNeighbourPostPhoto(journal.post, journal.number, step);
+    return photo && getJournalPhotoPath(journal.post, photo);
   }
   const collection = findCollectionByPath(pathname);
   const piece = getNeighbourArtwork(pathname, step);

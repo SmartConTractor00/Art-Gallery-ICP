@@ -37,13 +37,22 @@ interface Variant {
   path?: string;
 }
 
+/** The number at the end of a name, without leading zeros: "C-BGN-0042" is "42". */
+export function getFileNumber(name: string) {
+  const digits = /\d+$/.exec(name)?.[0];
+  return digits ? String(Number(digits)) : name;
+}
+
 /**
- * The piece's number in its collection, taken from the end of its internal ID:
- * "C-BGN-0042" is "42". The artwork's address uses it, so it must never change.
+ * The piece's number in its collection, taken from its internal ID. The
+ * artwork's address uses it, so it must never change.
  */
 export function getPieceNumber(piece: Piece) {
-  const digits = /\d+$/.exec(piece.id)?.[0];
-  return digits ? String(Number(digits)) : piece.id;
+  return getFileNumber(piece.id);
+}
+
+export function findPieceByFile(pieces: Piece[] | undefined, file: string) {
+  return pieces?.find((piece) => piece.file === file);
 }
 
 export function findPieceByNumber(pieces: Piece[] | undefined, number: string) {
@@ -118,5 +127,38 @@ export function getArtworkPhoto(piece: Piece): ShownImage {
     ...getArtworkImage(piece),
     alt: piece.title,
     name: `artwork-${piece.id}`,
+  };
+}
+
+/**
+ * A photo or video as a page shows it, or undefined while it has no file. The
+ * files come from IPFS, or else from next to the manifest.
+ */
+export function getPhoto(
+  piece: Piece | undefined,
+  manifest: string,
+  size: "thumb" | "preview",
+  alt: string,
+  name: string
+): ShownImage | undefined {
+  const { preview, thumb, video } = piece?.variants ?? {};
+  const url = (variant?: Variant) => getUrl(variant, manifest);
+  if (!preview || !url(preview)) return;
+  const small = thumb && url(thumb) ? thumb : preview;
+  const shape = video ?? preview;
+  return {
+    src: url(size === "thumb" ? small : preview),
+    // Wide windows get the larger version, so grids stay sharp.
+    srcSet:
+      size === "thumb" && !video
+        ? `${url(small)} ${small.width}w, ${url(preview)} ${preview.width}w`
+        : undefined,
+    width: shape.width,
+    height: shape.height,
+    alt,
+    name,
+    backdrop: size === "preview" && !piece?.transparent ? url(small) : undefined,
+    video: url(video),
+    transparent: piece?.transparent,
   };
 }
