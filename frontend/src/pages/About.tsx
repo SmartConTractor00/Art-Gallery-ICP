@@ -22,7 +22,7 @@ export function About() {
 
   return (
     <PageLayout title="About">
-      <Container tone="light">
+      <Container tone="light" framed>
         <h1>About</h1>
         {/* A first draft, to be rewritten by the artist. */}
         <p className={styles.intro}>
@@ -48,7 +48,7 @@ function ChapterBox({ chapter, pieces }: ChapterBoxProps) {
 
   return (
     <div className={styles.chapter}>
-      <Container tone="light">
+      <Container tone="light" framed>
         <h2>
           {period} — {title}
         </h2>
