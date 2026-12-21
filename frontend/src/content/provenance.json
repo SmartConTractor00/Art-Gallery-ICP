@@ -13,7 +13,7 @@
       "id": "authenticity",
       "title": "Authenticity",
       "text": [
-        "Every work is minted on Ethereum, in my own contract, made with Manifold. One contract holds all 101 pieces of Beginnings.",
+        "Every work is minted on Ethereum, in contracts of my own, made with Manifold. Each collection has its own contract, which holds all of its pieces.",
         "[Contract address: after minting]",
         "[After minting: each artwork's page links to its token on a block explorer, where anyone can see who has owned it.]",
         "Each file also has a SHA-256 checksum: a fingerprint that changes if even one pixel of the file changes. Comparing a file's checksum with the list here confirms that the file is the original.",
