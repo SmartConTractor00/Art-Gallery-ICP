@@ -68,6 +68,12 @@ async function loadManifest(name: string) {
   loadedManifests.set(name, manifest.pieces);
 }
 
+/** The pieces of a manifest, loaded once. */
+export async function fetchManifest(name: string) {
+  if (!loadedManifests.has(name)) await loadManifest(name);
+  return loadedManifests.get(name);
+}
+
 /** The pieces of a manifest that is already here. */
 export function getLoadedManifest(name: string) {
   return loadedManifests.get(name);

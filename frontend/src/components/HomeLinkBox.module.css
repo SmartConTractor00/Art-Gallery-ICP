@@ -1,0 +1,77 @@
+.box {
+  --corners-inset: 1rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 45svh;
+  min-height: 16rem;
+  padding: 1rem;
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+  color: var(--black);
+  background: var(--light-gray);
+  border: var(--nav-border) solid var(--black);
+  /* The thicker border on hover is drawn inside, so nothing moves. */
+  box-shadow: inset 0 0 0 0 var(--black);
+  transition: box-shadow var(--nav-motion);
+}
+
+/* A picture would cover the box's own shadow, so the wash above it repeats it. */
+@media (hover: hover) {
+  .box:hover,
+  .box[data-hover],
+  .box:hover .media::after,
+  .box[data-hover] .media::after {
+    box-shadow: inset 0 0 0 var(--nav-active-border) var(--black);
+  }
+}
+
+.box:focus-visible {
+  outline: 3px dashed var(--black);
+  outline-offset: -14px;
+}
+
+/* The white wash turns the picture pale while it stays recognizable. */
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(254 254 254 / 65%);
+  box-shadow: inset 0 0 0 0 var(--black);
+  transition: box-shadow var(--nav-motion);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hidden {
+  composes: fill;
+  visibility: hidden;
+}
+
+/* One step below the statement, which stays the largest text on the page. */
+.name {
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+  .box {
+    height: 30svh;
+    min-height: 12rem;
+  }
+}
