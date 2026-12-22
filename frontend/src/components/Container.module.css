@@ -18,3 +18,8 @@
 .framed {
   border: var(--nav-border) solid var(--black);
 }
+
+.cornered {
+  --corners-inset: 1rem;
+  position: relative;
+}

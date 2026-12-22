@@ -33,7 +33,7 @@ export function Home() {
 
   return (
     <PageLayout title="Home">
-      <Container tone="light" framed>
+      <Container tone="light" framed cornered>
         <h1>{heading}</h1>
         <p>{line}</p>
       </Container>

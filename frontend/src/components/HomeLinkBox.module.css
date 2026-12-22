@@ -12,19 +12,6 @@
   color: var(--black);
   background: var(--light-gray);
   border: var(--nav-border) solid var(--black);
-  /* The thicker border on hover is drawn inside, so nothing moves. */
-  box-shadow: inset 0 0 0 0 var(--black);
-  transition: box-shadow var(--nav-motion);
-}
-
-/* A picture would cover the box's own shadow, so the wash above it repeats it. */
-@media (hover: hover) {
-  .box:hover,
-  .box[data-hover],
-  .box:hover .media::after,
-  .box[data-hover] .media::after {
-    box-shadow: inset 0 0 0 var(--nav-active-border) var(--black);
-  }
 }
 
 .box:focus-visible {
@@ -44,8 +31,6 @@
   position: absolute;
   inset: 0;
   background: rgb(254 254 254 / 65%);
-  box-shadow: inset 0 0 0 0 var(--black);
-  transition: box-shadow var(--nav-motion);
 }
 
 .fill {
