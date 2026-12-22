@@ -7,13 +7,9 @@
   --title-size: min(4rem, 9.6cqi);
 }
 
-/* White that turns into the opposite of what lies beneath: black on the
-   white box, white on dark pictures. */
 .title,
 .word {
   font-size: var(--title-size);
-  color: var(--white);
-  mix-blend-mode: difference;
 }
 
 .title {
@@ -30,7 +26,11 @@
   color: transparent;
 }
 
+/* White that turns into the opposite of what lies beneath: black on the
+   white box, white on dark pictures. */
 .word {
+  color: var(--white);
+  mix-blend-mode: difference;
   position: fixed;
   z-index: 5;
   /* The page sits right under the navbar. */
