@@ -1,0 +1,82 @@
+/* The title's first line always fits: it is about ten times its size wide. */
+.layout {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  --title-size: min(4rem, 9.6cqi);
+}
+
+/* White that turns into the opposite of what lies beneath: black on the
+   white box, white on dark pictures. */
+.title,
+.word {
+  font-size: var(--title-size);
+  color: var(--white);
+  mix-blend-mode: difference;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  /* Links under the drifting title stay clickable. */
+  pointer-events: none;
+  translate: 0 var(--drift, 0px);
+}
+
+/* A box as tall as one line, so the word can sit exactly on it. */
+.gap {
+  display: inline-block;
+  color: transparent;
+}
+
+.word {
+  position: fixed;
+  z-index: 5;
+  /* The page sits right under the navbar. */
+  top: calc(var(--word-top) + var(--nav-height));
+  left: var(--word-left);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  cursor: pointer;
+}
+
+/* While its page slides, the word moves with it. */
+[data-moving] .word {
+  top: calc(var(--word-top) + var(--scrolled, 0px));
+}
+
+/* The title goes up at half the speed of the page. Visitors who want no
+   motion see it scroll with its box. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .title {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 4000px;
+    }
+  }
+
+  [data-moving] .title {
+    animation: none;
+    translate: 0 calc(var(--scrolled, 0px) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title {
+    translate: none;
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 0 2000px;
+  }
+}

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Container } from "../components/Container.tsx";
 import {
   HomeImage,
   HomeLinkBox,
@@ -7,6 +6,7 @@ import {
   RotatingImages,
 } from "../components/HomeLinkBox.tsx";
 import { PageLayout } from "../components/PageLayout.tsx";
+import { Statement } from "../components/Statement.tsx";
 import { collections } from "../content/collections.ts";
 import {
   EXPERIMENTS_MANIFEST,
@@ -29,14 +29,9 @@ import {
 import type { Collection } from "../content/types.ts";
 
 export function Home() {
-  const { heading, line } = data.statement;
-
   return (
-    <PageLayout title="Home">
-      <Container tone="light" framed cornered>
-        <h1>{heading}</h1>
-        <p>{line}</p>
-      </Container>
+    <PageLayout title="Home" snug>
+      <Statement {...data.statement} />
       <CollectionsBox />
       <ExperimentalBox />
       <JournalBox />

@@ -61,6 +61,7 @@ export function PageTransition({
   const navigate = useNavigate();
   const stageRef = useRef<HTMLDivElement>(null);
   const leavingRef = useRef<HTMLDivElement>(null);
+  const currentRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<View>({
     current: { id: 0, location },
     direction: "forward",
@@ -94,7 +95,7 @@ export function PageTransition({
               ? "forward"
               : "backward",
             swiped: wasSwiped,
-          }
+          },
     );
   }
 
@@ -115,7 +116,7 @@ export function PageTransition({
         setView(({ current }) => ({
           current: { ...current, location },
           direction: "forward",
-        }))
+        })),
       );
     });
     // The next page change can cut the animation short.
@@ -130,6 +131,14 @@ export function PageTransition({
     // The leaving page no longer scrolls, so keep it where the visitor left it.
     leavingRef.current?.style.setProperty("--scrolled", `${previousScroll}px`);
   });
+
+  // A moving page holds what is fixed to the window, so that it moves along.
+  // There, such things place themselves by how far the page was scrolled.
+  const isCurrentMoving = Boolean(leaving || drag);
+  useLayoutEffect(() => {
+    if (!isCurrentMoving) return;
+    currentRef.current?.style.setProperty("--scrolled", `${window.scrollY}px`);
+  }, [isCurrentMoving, current.id]);
 
   function handleAnimationEnd(event: AnimationEvent) {
     if (event.target !== event.currentTarget) return;
@@ -169,7 +178,7 @@ export function PageTransition({
         const isInPlace = staysInPlace(current.location.pathname, target);
         navigate(
           target,
-          isInPlace ? { replace: true, state: location.state } : undefined
+          isInPlace ? { replace: true, state: location.state } : undefined,
         );
         return;
       }
@@ -181,13 +190,13 @@ export function PageTransition({
       }));
       setTimeout(
         () => setView((latest) => ({ ...latest, drag: undefined })),
-        SETTLE_MS
+        SETTLE_MS,
       );
     },
   });
 
   const layers = [leaving, current, drag?.neighbour].filter(
-    (layer) => layer !== undefined
+    (layer) => layer !== undefined,
   );
 
   function getLayerClasses(layer: Layer) {
@@ -208,12 +217,15 @@ export function PageTransition({
     <div ref={stageRef} className={styles.stage} {...swipeHandlers}>
       {layers.map((layer) => {
         const isLeaving = layer === leaving;
+        const isCurrent = layer === current;
         return (
           <div
             key={layer.id}
-            ref={isLeaving ? leavingRef : undefined}
+            ref={isLeaving ? leavingRef : isCurrent ? currentRef : undefined}
             className={getLayerClasses(layer)}
-            inert={layer !== current}
+            data-moving={leaving || drag ? "" : undefined}
+            data-layer=""
+            inert={!isCurrent}
             onAnimationEnd={isLeaving ? handleAnimationEnd : undefined}
           >
             {children(layer.location)}
@@ -261,7 +273,7 @@ function storeScrollPositions(positions: Map<string, number>) {
  */
 function useScrollPosition(
   location: Location,
-  onNavigate: (previousScroll: number) => void
+  onNavigate: (previousScroll: number) => void,
 ) {
   const entry = `${location.key} ${location.pathname}`;
   const navigationType = useNavigationType();
@@ -281,7 +293,8 @@ function useScrollPosition(
 
   useEffect(() => {
     const save = () => {
-      if (activeEntry.current) positions.set(activeEntry.current, window.scrollY);
+      if (activeEntry.current)
+        positions.set(activeEntry.current, window.scrollY);
     };
     const store = () => storeScrollPositions(positions);
 

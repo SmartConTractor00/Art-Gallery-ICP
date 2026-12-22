@@ -16,6 +16,10 @@
   padding-inline: 10%;
 }
 
+.snug {
+  padding-top: var(--gap);
+}
+
 @media (orientation: landscape) and (max-height: 30rem) {
   .page,
   .wide {
