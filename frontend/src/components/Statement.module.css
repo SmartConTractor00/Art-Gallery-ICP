@@ -12,14 +12,6 @@
   font-size: var(--title-size);
 }
 
-.title {
-  position: relative;
-  z-index: 1;
-  /* Links under the drifting title stay clickable. */
-  pointer-events: none;
-  translate: 0 var(--drift, 0px);
-}
-
 /* A box as tall as one line, so the word can sit exactly on it. */
 .gap {
   display: inline-block;
@@ -50,33 +42,4 @@
 /* While its page slides, the word moves with it. */
 [data-moving] .word {
   top: calc(var(--word-top) + var(--scrolled, 0px));
-}
-
-/* The title goes up at half the speed of the page. Visitors who want no
-   motion see it scroll with its box. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .title {
-      animation: drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 4000px;
-    }
-  }
-
-  [data-moving] .title {
-    animation: none;
-    translate: 0 calc(var(--scrolled, 0px) / 2);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .title {
-    translate: none;
-  }
-}
-
-@keyframes drift {
-  to {
-    translate: 0 2000px;
-  }
 }

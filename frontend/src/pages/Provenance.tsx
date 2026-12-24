@@ -1,4 +1,5 @@
 import { Container } from "../components/Container.tsx";
+import { DriftingTitle } from "../components/DriftingTitle.tsx";
 import { PageLayout } from "../components/PageLayout.tsx";
 import {
   provenanceSections,
@@ -13,7 +14,7 @@ export function Provenance() {
     <PageLayout title="Provenance">
       <Container tone="dark">
         <header className={styles.header}>
-          <h1>Provenance</h1>
+          <DriftingTitle>Provenance</DriftingTitle>
           <p>
             {provenanceUpdated ? (
               <>

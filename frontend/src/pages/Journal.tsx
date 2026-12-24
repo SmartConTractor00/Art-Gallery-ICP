@@ -1,4 +1,5 @@
 import { CoverBox } from "../components/CoverBox.tsx";
+import { DriftingTitle } from "../components/DriftingTitle.tsx";
 import { PageLayout } from "../components/PageLayout.tsx";
 import {
   getPostCover,
@@ -13,7 +14,7 @@ import { getJournalPostPath } from "../paths.ts";
 export function Journal() {
   return (
     <PageLayout title="Journal" wide>
-      <h1>Journal</h1>
+      <DriftingTitle>Journal</DriftingTitle>
       {journalPosts.map((post) => (
         <PostBox key={getPostSlug(post)} post={post} />
       ))}

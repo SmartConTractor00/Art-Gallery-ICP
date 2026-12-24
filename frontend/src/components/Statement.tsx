@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Container } from "./Container.tsx";
+import { DriftingTitle } from "./DriftingTitle.tsx";
 import { prefersReducedMotion } from "./useIsVisible.ts";
 import styles from "./Statement.module.css";
 
@@ -13,11 +14,9 @@ interface StatementProps {
   line: string;
 }
 
-const canDriftInCss = CSS.supports("animation-timeline: scroll()");
-
 /**
  * The statement on Home. While the page scrolls, its box and line move with
- * it, the title follows at half the speed, and one word stays where it was.
+ * it, the title follows more slowly, and one word stays where it was.
  * That word takes the visitor back to the top.
  */
 export function Statement({ before, word, after, line }: StatementProps) {
@@ -47,25 +46,6 @@ export function Statement({ before, word, after, line }: StatementProps) {
     };
   }, []);
 
-  // Browsers that cannot tie an animation to scrolling get the drift here.
-  useEffect(() => {
-    const title = titleRef.current;
-    if (canDriftInCss || !title) return;
-    let frame = 0;
-    const drift = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() =>
-        title.style.setProperty("--drift", `${window.scrollY / 2}px`),
-      );
-    };
-    drift();
-    window.addEventListener("scroll", drift, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", drift);
-    };
-  }, []);
-
   function goToTop() {
     window.scrollTo({
       top: 0,
@@ -76,14 +56,14 @@ export function Statement({ before, word, after, line }: StatementProps) {
   return (
     <Container tone="light" framed cornered>
       <div ref={layoutRef} className={styles.layout}>
-        <h1 ref={titleRef} className={styles.title}>
+        <DriftingTitle ref={titleRef} className={styles.title}>
           {before}{" "}
           <span ref={gapRef} className={styles.gap}>
             {word}
           </span>
           <br />
           {after}
-        </h1>
+        </DriftingTitle>
         <p>{line}</p>
         <button
           type="button"

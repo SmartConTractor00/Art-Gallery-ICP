@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Arrow } from "../components/Arrow.tsx";
 import { Artwork } from "../components/Artwork.tsx";
 import { Container } from "../components/Container.tsx";
+import { DriftingTitle } from "../components/DriftingTitle.tsx";
 import { PageLayout } from "../components/PageLayout.tsx";
 import {
   chapters,
@@ -23,7 +24,7 @@ export function About() {
   return (
     <PageLayout title="About">
       <Container tone="light" framed>
-        <h1>About</h1>
+        <DriftingTitle>About</DriftingTitle>
         <p className={styles.intro}>
           There is always more art to be made. I've made some kind of art
           since I was a child: drawing, painting, playing music, giving

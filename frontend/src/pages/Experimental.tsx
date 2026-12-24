@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Artwork } from "../components/Artwork.tsx";
+import { DriftingTitle } from "../components/DriftingTitle.tsx";
 import { PageLayout } from "../components/PageLayout.tsx";
 import {
   EXPERIMENTS_MANIFEST,
@@ -20,7 +21,7 @@ export function Experimental() {
 
   return (
     <PageLayout title="Experimental">
-      <h1>Experimental</h1>
+      <DriftingTitle>Experimental</DriftingTitle>
       <ul className={styles.grid}>
         {experiments.map((post) => (
           <li key={post.file}>
