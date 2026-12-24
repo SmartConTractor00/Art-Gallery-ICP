@@ -19,9 +19,9 @@ export interface BackgroundLook {
   veilColor?: "white";
 }
 
-// The image covers the window and is 5:4, so tall windows need it wider than
+// The image covers the window and is 16:9, so tall windows need it wider than
 // they are themselves.
-const sizes = "max(100vw, 125vh)";
+const sizes = "max(100vw, 178vh)";
 
 interface Layer {
   id: number;
