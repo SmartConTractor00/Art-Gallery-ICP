@@ -11,21 +11,23 @@ import styles from "./Provenance.module.css";
 export function Provenance() {
   return (
     <PageLayout title="Provenance">
-      <header className={styles.header}>
-        <h1>Provenance</h1>
-        <p>
-          {provenanceUpdated ? (
-            <>
-              Last updated:{" "}
-              <time dateTime={provenanceUpdated}>
-                {formatDate(provenanceUpdated)}
-              </time>
-            </>
-          ) : (
-            "[Last updated: date to come]"
-          )}
-        </p>
-      </header>
+      <Container tone="dark">
+        <header className={styles.header}>
+          <h1>Provenance</h1>
+          <p>
+            {provenanceUpdated ? (
+              <>
+                Last updated:{" "}
+                <time dateTime={provenanceUpdated}>
+                  {formatDate(provenanceUpdated)}
+                </time>
+              </>
+            ) : (
+              "[Last updated: date to come]"
+            )}
+          </p>
+        </header>
+      </Container>
       {provenanceSections.map((section) => (
         <Container key={section.id} tone="dark">
           <h2>{section.title}</h2>

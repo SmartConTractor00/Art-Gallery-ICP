@@ -10,8 +10,9 @@
   color: var(--black);
 }
 
+/* Like the footer: the background shows through, darkened. */
 .dark {
-  background: var(--dark-gray);
+  background: rgb(0 0 0 / 60%);
   color: var(--white);
 }
 
