@@ -56,7 +56,7 @@ export function Statement({ before, word, after, line }: StatementProps) {
   return (
     <Container tone="light" framed cornered>
       <div ref={layoutRef} className={styles.layout}>
-        <DriftingTitle ref={titleRef} className={styles.title}>
+        <DriftingTitle ref={titleRef} className={styles.title} pace={0.4}>
           {before}{" "}
           <span ref={gapRef} className={styles.gap}>
             {word}

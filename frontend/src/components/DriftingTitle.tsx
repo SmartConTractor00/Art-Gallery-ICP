@@ -1,19 +1,14 @@
 import { useEffect, useRef } from "react";
-import type { ReactNode, Ref } from "react";
+import type { CSSProperties, ReactNode, Ref } from "react";
 import styles from "./DriftingTitle.module.css";
-
-/**
- * How far the title moves down the page for each pixel scrolled. Keep equal to
- * DriftingTitle.module.css. 0.6 means it goes up the screen at 40% of the pace
- * of the page.
- */
-const LAG = 0.6;
 
 const canDriftInCss = CSS.supports("animation-timeline: scroll()");
 
 interface DriftingTitleProps {
   children: ReactNode;
   className?: string;
+  /** How fast it goes up the screen, as a share of the page's pace. */
+  pace?: number;
   ref?: Ref<HTMLHeadingElement>;
 }
 
@@ -24,9 +19,12 @@ interface DriftingTitleProps {
 export function DriftingTitle({
   children,
   className,
+  pace = 0.7,
   ref,
 }: DriftingTitleProps) {
   const ownRef = useRef<HTMLHeadingElement>(null);
+  // How far it moves down the page for each pixel scrolled.
+  const lag = 1 - pace;
 
   // Browsers that cannot tie an animation to scrolling get the drift here.
   useEffect(() => {
@@ -36,7 +34,7 @@ export function DriftingTitle({
     const drift = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() =>
-        title.style.setProperty("--drift", `${window.scrollY * LAG}px`),
+        title.style.setProperty("--drift", `${window.scrollY * lag}px`),
       );
     };
     drift();
@@ -45,7 +43,7 @@ export function DriftingTitle({
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", drift);
     };
-  }, []);
+  }, [lag]);
 
   function setRefs(element: HTMLHeadingElement | null) {
     ownRef.current = element;
@@ -55,7 +53,11 @@ export function DriftingTitle({
 
   const classes = className ? `${styles.title} ${className}` : styles.title;
   return (
-    <h1 ref={setRefs} className={classes}>
+    <h1
+      ref={setRefs}
+      className={classes}
+      style={{ "--lag": lag } as CSSProperties}
+    >
       {children}
     </h1>
   );

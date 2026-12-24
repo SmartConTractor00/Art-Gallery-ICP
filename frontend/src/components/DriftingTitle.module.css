@@ -6,8 +6,8 @@
   translate: 0 var(--drift, 0px);
 }
 
-/* It moves down 0.6 px for every pixel scrolled, so it goes up the screen at
-   40% of the page's pace. Keep LAG in DriftingTitle.tsx equal. */
+/* It moves down --lag px for every pixel scrolled: with 0.3, it goes up the
+   screen at 70% of the page's pace. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     .title {
@@ -20,7 +20,7 @@
   /* While its page slides, the title stays where the scrolling left it. */
   [data-moving] .title {
     animation: none;
-    translate: 0 calc(var(--scrolled, 0px) * 0.6);
+    translate: 0 calc(var(--scrolled, 0px) * var(--lag));
   }
 }
 
@@ -32,6 +32,6 @@
 
 @keyframes drift {
   to {
-    translate: 0 2400px;
+    translate: 0 calc(4000px * var(--lag));
   }
 }
